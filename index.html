@@ -296,6 +296,41 @@ legend { font-weight: 750; padding-inline: .25rem; }
 .reader .reader-text { margin-top: .65rem; max-height: 28vh; overflow-y: auto; padding: .65rem; border-radius: .3rem; color: #142741; background: #f4f9fd; }
 .reader .reader-text p { margin: 0; }
 .reader .reader-credit { margin: .45rem 0 0; color: #d5edfb; font-size: .81rem; }
+
+.vocab-extra { margin-top: .85rem; }
+.vocab-practice { margin-top: 1rem; padding: .8rem .85rem; background: var(--surface); border: 1px solid var(--line); border-radius: .45rem; }
+.vocab-practice h3 { font-size: 1.05rem; }
+.vocab-practice p { margin: .45rem 0 .65rem; }
+.vocab-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .45rem; }
+.vocab-options button { min-height: 2.75rem; padding: .45rem .65rem; border: 1px solid #7f9ab1; border-radius: .35rem; background: #fff; color: var(--ink); text-align: left; }
+.vocab-options button:hover { border-color: var(--link); background: var(--tint); }
+.vocab-options button[data-result="correct"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+.vocab-options button[data-result="retry"] { border-color: var(--navy); background: var(--tint); }
+.vocab-practice .vocab-feedback { margin-bottom: 0; }
+
+.vocab-challenge { margin-top: 1rem; padding: .85rem; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; }
+.vocab-challenge > h3 { margin-bottom: .6rem; }
+.vocab-challenge .vocab-practice { margin: .65rem 0 0; }
+.vocab-modes, .match-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.vocab-modes .button { border-color: #7f9ab1; }
+.vocab-modes [aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.vocab-match { margin-top: .7rem; }
+.vocab-match h3 { font-size: 1.05rem; }
+.match-board { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); align-items: start; gap: .5rem; }
+.match-column { display: grid; gap: .45rem; }
+.match-column button { display: flex; gap: .35rem; align-items: center; min-height: 2.85rem; padding: .5rem; border: 1px solid #7f9ab1; border-radius: .35rem; background: #fff; color: var(--ink); text-align: left; overflow-wrap: anywhere; }
+.match-column button:hover, .match-column button[aria-pressed="true"] { border-color: var(--navy); background: var(--tint); }
+.match-column button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--navy); }
+.match-column button[data-matched] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.match-column button[data-matched]::after { content: "✓"; margin-left: auto; }
+.match-icon { flex-shrink: 0; }
+.match-controls { margin-top: .6rem; }
+.match-controls progress { width: clamp(3.5rem,38%,12rem); background: #d2e2ee; }
+.match-controls progress::-webkit-progress-bar { background: #d2e2ee; }
+.match-controls progress::-webkit-progress-value { background: var(--navy); }
+.match-controls progress::-moz-progress-bar { background: var(--navy); }
+.match-count { font-variant-numeric: tabular-nums; }
+.match-status { min-height: 1.25rem; margin-bottom: 0; color: var(--navy); }
   </style>
 </head>
 <body>
@@ -2131,6 +2166,1178 @@ window.practicas = [
   "sup08a": "A ver una cosa super importante, no sé si pasará lo mismo en Estados Unidos, pero por lo menos acá, que una mujer siendo una profesional y teniendo las mismas capacidades de un hombre y han estudiado lo mismo y de repente teniendo más conocimientos gane menos dinero que un hombre. Eso lo encuentro muy, muy, feo es… no sé cuál sería la palabra específica para decirla en este momento pero creo que no… no es justo, no corresponde o sea, independiente de que seamos diferentes ehhhh. . . ¿Por qué no pagar un trabajo por igual sea quien sea? Y luego que es por el hecho de ser mujer tiene que recibir menos cuando generalmente trabajan igual o a veces más.",
   "adv26d": "Bueno me gustan muchas películas, pero hay una película cubana que siempre vuelvo a ver y siempre le encuentro algo. Y es una película cubana que se produjo entre el año 1970 y 1971. Se llama <Memorias del subdesarrollo>. Y está basada en una novela que tiene el mismo título. La novela es de Edmundo Desnoes y la película la dirige Tomás Alejandro G. Alea. Y es una película que habla del cambio en Cuba de los años cincuenta a los años sesenta. Los primeros años de la revolución del año cincuenta y nueve. Y el personaje central de la película es una persona, un hombre que está tratando de adaptarse a la nueva situación social y política del país y tiene una distancia de esa realidad, al mismo tiempo que está intentando comprenderla y participar de ella."
 };
+  const listeningVocabulary = {
+  "beg11a": {
+    "words": [
+      [
+        "acá",
+        "here",
+        "📍"
+      ]
+    ],
+    "practice": [
+      "“I just graduated. Now I’m getting ready for a test.” If Daniela says «Acá me preparo», which word tells you where she is?",
+      "Acá",
+      "Ahora",
+      "Año",
+      "Acá means “here”. Ahora tells you when something is happening."
+    ]
+  },
+  "beg13a": {
+    "words": [
+      [
+        "agradable",
+        "nice or pleasant",
+        "😊"
+      ]
+    ],
+    "practice": [
+      "Lucía says «Me llevo bien con mi primo». What does she mean?",
+      "She and her cousin get along.",
+      "She carries something for her cousin.",
+      "She and her cousin are the same age.",
+      "Llevarse bien describes how two people get along."
+    ]
+  },
+  "beg05a": {
+    "words": [
+      [
+        "algún",
+        "some or any, before a masculine noun",
+        "📍"
+      ]
+    ],
+    "practice": [
+      "“Let’s go to a park. Any park is fine.” Which would fit?",
+      "Algún parque",
+      "Después del parque",
+      "El mismo parque",
+      "Algún parque leaves the choice of park open."
+    ]
+  },
+  "int22a": {
+    "words": [
+      [
+        "el lugar",
+        "place",
+        "📍"
+      ]
+    ],
+    "practice": [
+      "The menu says «pan relleno». Which order matches the description?",
+      "Bread with something inside it",
+      "Bread with something beside it",
+      "Bread served without anything on it",
+      "Relleno tells you the filling goes inside."
+    ]
+  },
+  "int08c": {
+    "words": [
+      [
+        "tomar",
+        "usar un medio de transporte",
+        "🚌"
+      ],
+      [
+        "la estación",
+        "lugar donde para un tren o un metro",
+        "🚉"
+      ]
+    ],
+    "practice": [
+      "«Toma el primer tren y baja en la próxima estación». ¿Qué haces al llegar a esa estación?",
+      "Sales del tren.",
+      "Cambias de asiento.",
+      "Entras al primer tren.",
+      "Bajar del tren es salir de él."
+    ]
+  },
+  "int14a": {
+    "words": [
+      [
+        "las especias",
+        "ingredientes que se usan para dar sabor",
+        "🫙"
+      ],
+      [
+        "las almendras",
+        "frutos secos de forma alargada",
+        "🌰"
+      ]
+    ],
+    "practice": [
+      "Un cocinero dice «Rellena el pan con queso». ¿Dónde va el queso?",
+      "Dentro del pan.",
+      "Al lado del pan.",
+      "Encima del plato, separado del pan.",
+      "Rellenar indica que un ingrediente va dentro de otro alimento."
+    ]
+  },
+  "adv13a": {
+    "words": [
+      [
+        "los tenis",
+        "zapatos deportivos, en este contexto",
+        "👟"
+      ],
+      [
+        "la cintura",
+        "parte del cuerpo donde se lleva el cinturón",
+        "🧍"
+      ]
+    ],
+    "practice": [
+      "«Antes de jugar, Elena se amarra la cinta de la cintura». ¿Qué hace Elena?",
+      "Se ata la cinta.",
+      "Se cambia los zapatos.",
+      "Se quita la cinta.",
+      "Amarrarse algo aquí es atárselo al cuerpo."
+    ]
+  },
+  "int30a": {
+    "words": [
+      [
+        "incluir",
+        "tener algo como parte de un conjunto",
+        "➕"
+      ],
+      [
+        "iba a…",
+        "tenía pensado hacer algo",
+        "📅"
+      ]
+    ],
+    "practice": [
+      "«Iba a inscribirme el lunes, pero me enteré de que la oficina estaba cerrada». ¿Qué quiere decir «me enteré»?",
+      "Descubrí algo que antes no sabía.",
+      "Ya había terminado el trámite.",
+      "Cerré la oficina yo mismo.",
+      "Enterarse marca el momento en que la persona se informa."
+    ]
+  },
+  "adv21c": {
+    "words": [
+      [
+        "para empezar",
+        "introduce lo primero que se va a contar",
+        "▶️"
+      ],
+      [
+        "en vez de",
+        "presenta algo como alternativa a otra cosa",
+        "🔀"
+      ],
+      [
+        "no poder más",
+        "llegar al límite de lo que se puede soportar",
+        "⏹️"
+      ]
+    ],
+    "practice": [
+      "«En vez de seguir discutiendo, Inés propuso hablar al día siguiente». ¿Qué decidió hacer Inés?",
+      "Dejar la conversación para otro momento.",
+      "Continuar la discusión de inmediato.",
+      "Cambiar de tema sin dejar la discusión.",
+      "En vez de presenta la alternativa elegida."
+    ]
+  },
+  "adv15a": {
+    "words": [
+      [
+        "la semana pasada",
+        "la semana anterior a esta",
+        "🗓️"
+      ],
+      [
+        "al mismo tiempo",
+        "a la vez",
+        "⌚"
+      ],
+      [
+        "la cordialidad",
+        "el trato amable entre personas",
+        "🤝"
+      ]
+    ],
+    "practice": [
+      "«Los dos equipos entrenaban al mismo tiempo, en canchas distintas». ¿Qué sabemos sobre los horarios?",
+      "Los entrenamientos coincidían.",
+      "Un equipo empezaba cuando terminaba el otro.",
+      "Cada equipo entrenaba un día distinto.",
+      "Al mismo tiempo indica que las dos actividades coinciden."
+    ]
+  },
+  "int20a": {
+    "words": [
+      [
+        "por el tipo de",
+        "a causa de las características de algo",
+        "🔎"
+      ],
+      [
+        "en algunas películas",
+        "en una parte de sus películas",
+        "🎬"
+      ],
+      [
+        "algunos de",
+        "una parte de un grupo o una categoría",
+        "◻️"
+      ]
+    ],
+    "practice": [
+      "«Me gustan estas obras por el tipo de música que usan». ¿Qué explica «por el tipo de música»?",
+      "La razón de la preferencia.",
+      "El lugar donde vio las obras.",
+      "La frecuencia con que escucha música.",
+      "Aquí por introduce el motivo de lo que le gusta."
+    ]
+  },
+  "beg15a": {
+    "words": [
+      [
+        "por ahí de",
+        "aproximadamente, al hablar de la hora",
+        "🕒"
+      ],
+      [
+        "convivir",
+        "pasar tiempo con otras personas",
+        "👥"
+      ],
+      [
+        "el espectáculo",
+        "función que se presenta ante un público",
+        "🎟️"
+      ]
+    ],
+    "practice": [
+      "«Quedamos por ahí de las cinco». Si alguien llega a las 5:05, ¿qué sugiere la expresión?",
+      "La hora era aproximada.",
+      "La cita pasaba a las seis.",
+      "Las cinco eran el límite exacto.",
+      "Por ahí de deja un margen alrededor de la hora indicada."
+    ]
+  },
+  "adv01c": {
+    "words": [
+      [
+        "diseñar",
+        "planear cómo se organizará algo",
+        "📐"
+      ],
+      [
+        "no solamente",
+        "aclara que hay más de un caso",
+        "➕"
+      ],
+      [
+        "el inglés como segunda lengua",
+        "inglés que se aprende después de la primera lengua",
+        "💬"
+      ],
+      [
+        "hacer entrevistas",
+        "conversar para obtener información",
+        "🎙️"
+      ]
+    ],
+    "practice": [
+      "«El taller atrajo a estudiantes de muchas escuelas, no solamente del centro». ¿Qué aclara la última parte?",
+      "El centro está representado, pero hay otros lugares de procedencia.",
+      "La mayoría de los estudiantes dejó el taller.",
+      "Los estudiantes vienen exclusivamente del centro.",
+      "No solamente amplía el grupo que se acaba de mencionar."
+    ]
+  },
+  "adv02a": {
+    "words": [
+      [
+        "se movía",
+        "cambiaba de posición repetidamente",
+        "↕️"
+      ],
+      [
+        "resulta difícil",
+        "se hace difícil",
+        "🧩"
+      ],
+      [
+        "y aparte",
+        "introduce otro factor que se añade",
+        "➕"
+      ],
+      [
+        "todo el tiempo",
+        "durante todo el período del que se habla",
+        "⏳"
+      ]
+    ],
+    "practice": [
+      "«La ruta era larga y, aparte, había obras». ¿Para qué usa «y, aparte»?",
+      "Para añadir un segundo inconveniente.",
+      "Para explicar que las obras ocurrieron antes del viaje.",
+      "Para corregir lo que dijo sobre la ruta.",
+      "Y aparte suma un factor a la explicación inicial."
+    ]
+  },
+  "adv05a": {
+    "words": [
+      [
+        "en general",
+        "por lo común, sin hablar de todos los casos",
+        "👥"
+      ],
+      [
+        "vivir en función de",
+        "organizar buena parte de la vida en torno a algo",
+        "🗓️"
+      ],
+      [
+        "ofrecer una oportunidad",
+        "dar ocasión para algo",
+        "🚪"
+      ],
+      [
+        "sobre todo",
+        "especialmente",
+        "⭐"
+      ]
+    ],
+    "practice": [
+      "«En junio muchas familias viven en función de los exámenes». ¿Cómo afecta eso a sus rutinas?",
+      "Organizan sus horarios alrededor de los exámenes.",
+      "Consideran los exámenes un detalle secundario.",
+      "Hacen sus planes cuando acaban todos los exámenes.",
+      "Vivir en función de algo significa que eso condiciona buena parte de la rutina."
+    ]
+  },
+  "adv16a": {
+    "words": [
+      [
+        "por primera vez",
+        "en el primer encuentro con algo o alguien",
+        "1️⃣"
+      ],
+      [
+        "dependiendo de",
+        "según una condición",
+        "🔀"
+      ],
+      [
+        "encantado de conocerle",
+        "saludo cortés al ser presentado",
+        "🤝"
+      ],
+      [
+        "empezar a trabajar",
+        "iniciar la vida laboral o un trabajo concreto",
+        "💼"
+      ]
+    ],
+    "practice": [
+      "«Dependiendo de quién venga, empezaré en español o en inglés». ¿Qué determina la decisión?",
+      "La persona que llegue.",
+      "El orden fijo de los idiomas.",
+      "La hora a la que termine la charla.",
+      "Dependiendo de introduce la condición que cambia lo que se hace."
+    ]
+  },
+  "adv01d": {
+    "words": [
+      [
+        "escoger",
+        "seleccionar entre varias opciones",
+        "✅"
+      ],
+      [
+        "hacer que alguien haga algo",
+        "encargarle a otra persona que lo haga",
+        "🤝"
+      ],
+      [
+        "corregir",
+        "revisar y enmendar un texto",
+        "🖊️"
+      ],
+      [
+        "asegurarse de que",
+        "comprobar que se cumple algo",
+        "🔎"
+      ],
+      [
+        "si hay alguna duda",
+        "introduce una condición antes de decidir",
+        "❔"
+      ]
+    ],
+    "practice": [
+      "«La editora revisó los nombres para asegurarse de que estaban bien escritos». ¿Para qué los revisó?",
+      "Para comprobar la ortografía de los nombres.",
+      "Para decidir si convenía quitar los nombres.",
+      "Para ver si los nombres eran conocidos.",
+      "Asegurarse de que indica la condición que se quiere verificar."
+    ]
+  },
+  "adv18a": {
+    "words": [
+      [
+        "colaboración",
+        "ayuda que se presta a un proyecto común",
+        "🤝"
+      ],
+      [
+        "el trato directo",
+        "contacto sin intermediarios",
+        "💬"
+      ],
+      [
+        "la labor",
+        "la tarea o el trabajo que se realiza",
+        "🛠️"
+      ],
+      [
+        "organismo no gubernamental",
+        "entidad que no forma parte del gobierno",
+        "🏢"
+      ],
+      [
+        "imponer",
+        "establecer algo que otros tienen que cumplir",
+        "📋"
+      ]
+    ],
+    "practice": [
+      "«La asociación recabó apoyo antes de abrir el centro». ¿Qué hizo la asociación?",
+      "Buscó y reunió apoyo.",
+      "Retiró el apoyo a otro proyecto.",
+      "Repartió fondos que ya tenía.",
+      "Recabar se usa cuando se procura reunir ayuda, información o recursos."
+    ]
+  },
+  "sup08a": {
+    "words": [
+      [
+        "gana menos",
+        "recibe una cantidad menor de dinero",
+        "💵"
+      ],
+      [
+        "por lo menos acá",
+        "limita lo que se dice a la situación de aquí",
+        "📍"
+      ],
+      [
+        "o sea",
+        "sirve para reformular lo que se acaba de decir",
+        "💬"
+      ],
+      [
+        "independiente de que",
+        "presenta un factor que no cambia la conclusión",
+        "↔️"
+      ],
+      [
+        "por el hecho de",
+        "introduce una causa o una condición considerada decisiva",
+        "🔗"
+      ]
+    ],
+    "practice": [
+      "«Por lo menos acá, la gente suele llegar temprano». ¿Qué alcance tiene la afirmación?",
+      "Se refiere al lugar del que habla la persona.",
+      "Afirma que ocurre igual en todos lados.",
+      "Presenta el lugar como una excepción sin explicar cuál es la costumbre.",
+      "Por lo menos acá limita la afirmación a la experiencia local de quien habla."
+    ]
+  },
+  "adv26d": {
+    "words": [
+      [
+        "dirigir una película",
+        "estar a cargo de su realización artística",
+        "🎬"
+      ],
+      [
+        "el personaje central",
+        "la figura principal de un relato",
+        "🎭"
+      ],
+      [
+        "social y político",
+        "relativo a la sociedad y a su gobierno",
+        "🏛️"
+      ],
+      [
+        "al mismo tiempo que",
+        "indica que dos cosas ocurren o se mantienen a la vez",
+        "↔️"
+      ],
+      [
+        "participar de algo",
+        "tomar parte en una actividad o situación",
+        "🤝"
+      ]
+    ],
+    "practice": [
+      "«La protagonista duda de la decisión, al mismo tiempo que ayuda a ponerla en práctica». ¿Qué relación hay entre las dos acciones?",
+      "Las dudas y la ayuda coexisten.",
+      "Primero deja de dudar y solo entonces ayuda.",
+      "La ayuda impide que se llegue a una decisión.",
+      "Al mismo tiempo que presenta dos acciones o actitudes simultáneas."
+    ]
+  },
+  "realia-vacaciones": {
+    "words": [
+      [
+        "echar de menos",
+        "sentir la falta de alguien o algo",
+        "💭"
+      ],
+      [
+        "mantener el contacto",
+        "seguir en comunicación con alguien",
+        "☎️"
+      ],
+      [
+        "el vínculo",
+        "la relación que une a personas o a una persona con un lugar",
+        "🔗"
+      ]
+    ],
+    "practice": [
+      "«Aunque vive lejos, Rosa mantiene el contacto con sus primos». ¿Qué esperarías que hiciera?",
+      "Que les escribiera o hablara con ellos.",
+      "Que dejara de comunicarse con ellos.",
+      "Que se mudara a la misma casa que sus primos.",
+      "Mantener el contacto implica seguir en comunicación, aunque haya distancia."
+    ]
+  },
+  "realia-recien-llegados": {
+    "words": [
+      [
+        "la retórica política",
+        "la manera de hablar para defender una posición política",
+        "🎙️"
+      ],
+      [
+        "ser blanco de ataques",
+        "ser la persona o el grupo contra quien se dirigen los ataques",
+        "🎯"
+      ],
+      [
+        "seguir el viaje",
+        "continuar un trayecto empezado",
+        "🧭"
+      ],
+      [
+        "de afuera",
+        "por lo que se ve desde el exterior",
+        "👀"
+      ]
+    ],
+    "practice": [
+      "«De afuera, la escuela parece pequeña, pero tiene varias salas en el sótano». ¿Qué cambia entre las dos partes?",
+      "La primera da una impresión inicial y la segunda añade información que la matiza.",
+      "La segunda explica por qué la escuela cerró las salas.",
+      "La primera describe lo que alguien descubrió al visitar el sótano.",
+      "De afuera señala desde dónde se forma la primera impresión."
+    ]
+  },
+  "realia-agua-jackson": {
+    "words": [
+      [
+        "presentar una demanda",
+        "iniciar un reclamo formal ante un tribunal",
+        "📄"
+      ],
+      [
+        "alegar",
+        "sostener algo como parte de un reclamo o argumento",
+        "💬"
+      ],
+      [
+        "a sabiendas",
+        "sabiendo lo que ocurría o lo que podía pasar",
+        "👁️"
+      ],
+      [
+        "el tribunal inferior",
+        "tribunal de una instancia previa",
+        "🏛️"
+      ],
+      [
+        "el panel",
+        "grupo encargado de examinar o decidir un asunto",
+        "👥"
+      ]
+    ],
+    "practice": [
+      "«El informe dice que una vecina alega que se ignoraron sus avisos». ¿Qué se puede afirmar a partir de esa frase?",
+      "Que esa es la versión de la vecina.",
+      "Que el informe ya comprobó la acusación.",
+      "Que la vecina retiró su reclamo.",
+      "Alegar atribuye una afirmación a alguien. La frase no indica si ya se comprobó."
+    ]
+  },
+  "realia-lavarse": {
+    "words": [
+      [
+        "la parte",
+        "part or share, as in «hacer tu parte»",
+        "🧩"
+      ]
+    ],
+    "practice": [
+      "“Do your part” is the message on a poster. What is it asking you to do?",
+      "Contribute by doing what you can.",
+      "Wait until other people finish.",
+      "Do every task by yourself.",
+      "Hacer tu parte means doing your share of a job that involves others."
+    ]
+  },
+  "realia-una-cita": {
+    "words": [
+      [
+        "a bajo costo",
+        "at low cost",
+        "💵"
+      ]
+    ],
+    "practice": [
+      "A poster says «clases gratuitas o a bajo costo». Which matches what it offers?",
+      "Classes that are free or inexpensive.",
+      "Classes available only to people who pay full price.",
+      "Classes that always require payment.",
+      "Gratis means free. A bajo costo adds the possibility of a low fee."
+    ]
+  },
+  "realia-el-plan-de-casa": {
+    "words": [
+      [
+        "de inmediato",
+        "right away",
+        "⏱️"
+      ]
+    ],
+    "practice": [
+      "«Te llamo de inmediato». When is the person saying they will call?",
+      "Right away",
+      "Later tonight",
+      "The following week",
+      "De inmediato means right away."
+    ]
+  },
+  "realia-no-jugar-ahi": {
+    "words": [
+      [
+        "la calidad",
+        "quality, or how good something is",
+        "🔎"
+      ]
+    ],
+    "practice": [
+      "«La calidad del aire es buena hoy». What is the person talking about?",
+      "How good the air is.",
+      "How hot the air is.",
+      "How fast the wind is blowing.",
+      "Calidad means quality. It describes how good or poor something is."
+    ]
+  },
+  "realia-un-encuentro-en-la-tienda": {
+    "words": [
+      [
+        "¡qué sorpresa!",
+        "what a surprise!",
+        "😮"
+      ]
+    ],
+    "practice": [
+      "Julia says «¡Qué sorpresa verte aquí!». What does that suggest?",
+      "She didn’t expect to see the person there.",
+      "She had already arranged to meet the person there.",
+      "She wants to surprise the person later.",
+      "Qué sorpresa signals that the encounter was unexpected."
+    ]
+  },
+  "realia-una-carne-asada": {
+    "words": [
+      [
+        "la semana pasada",
+        "la semana anterior a la actual",
+        "🗓️"
+      ],
+      [
+        "aguantar",
+        "soportar algo difícil o molesto",
+        "💪"
+      ]
+    ],
+    "practice": [
+      "«Ni con el ventilador se aguantaba el calor». ¿Cómo estaba el cuarto?",
+      "Hacía demasiado calor incluso con el ventilador.",
+      "Con el ventilador se estaba a gusto.",
+      "El cuarto se enfrió cuando apagaron el ventilador.",
+      "Aguantar es soportar. Ni con subraya que el ventilador tampoco hizo tolerable el calor."
+    ]
+  },
+  "realia-la-primera-visita": {
+    "words": [
+      [
+        "localizar",
+        "encontrar dónde está algo o alguien",
+        "📍"
+      ],
+      [
+        "la ocasión",
+        "el momento apropiado o especial para algo",
+        "📅"
+      ]
+    ],
+    "practice": [
+      "«Llama al centro para localizar una clínica cerca de casa». ¿Para qué sirve la llamada?",
+      "Para saber dónde hay una clínica cercana.",
+      "Para trasladar la clínica a otra parte.",
+      "Para cambiar la fecha de una cita que ya existe.",
+      "Localizar aquí es averiguar dónde encontrar un servicio."
+    ]
+  },
+  "realia-un-sombrero-en-el-museo": {
+    "words": [
+      [
+        "el ala",
+        "borde que sobresale de un sombrero",
+        "👒"
+      ],
+      [
+        "la vitrina",
+        "mueble con vidrio para exponer piezas",
+        "🖼️"
+      ]
+    ],
+    "practice": [
+      "Una guía dice «el sombrero tiene el ala ancha». ¿Qué parte describe?",
+      "El borde que sobresale alrededor del sombrero.",
+      "La parte que queda encima de la cabeza.",
+      "El material que cubre el interior del sombrero.",
+      "En esta descripción, el ala es el borde que se prolonga hacia afuera."
+    ]
+  },
+  "realia-una-chaqueta-de-fiesta": {
+    "words": [
+      [
+        "transformado",
+        "cambiado de forma o de manera de hacerse",
+        "🔄"
+      ],
+      [
+        "la pieza",
+        "objeto que se presenta en un museo",
+        "🖼️"
+      ]
+    ],
+    "practice": [
+      "«El desfile se mantuvo, pero con un recorrido nuevo». ¿Qué pasó con el desfile?",
+      "Continuó con un cambio.",
+      "Se canceló para siempre.",
+      "Se hizo sin cambiar nada.",
+      "Mantenerse indica continuidad. El nuevo recorrido muestra qué cambió."
+    ]
+  },
+  "realia-por-que-no-viaja-mas": {
+    "words": [
+      [
+        "irse de vacaciones",
+        "salir de viaje durante un descanso",
+        "🧳"
+      ],
+      [
+        "hacer algo distinto",
+        "hacer algo diferente de lo que se suele hacer",
+        "🔀"
+      ]
+    ],
+    "practice": [
+      "«Por lo general ceno en casa, aunque hoy salgo con Ana». ¿Qué es lo habitual?",
+      "Cenar en casa.",
+      "Salir a cenar con Ana.",
+      "Cenar siempre en un lugar distinto.",
+      "Por lo general introduce la costumbre. Hoy sale de esa rutina."
+    ]
+  },
+  "realia-ropa-para-el-kayak": {
+    "words": [
+      [
+        "la pieza",
+        "objeto que se describe o exhibe",
+        "🖼️"
+      ],
+      [
+        "la embarcación",
+        "vehículo que se desplaza por el agua",
+        "🛶"
+      ],
+      [
+        "el extremo inferior",
+        "la parte que queda más abajo",
+        "⬇️"
+      ]
+    ],
+    "practice": [
+      "«Sujeta el extremo inferior de la cuerda». ¿Qué parte te piden que sujetes?",
+      "La que queda más abajo.",
+      "La que queda arriba.",
+      "La que está a mitad de la cuerda.",
+      "Inferior señala la parte baja de algo."
+    ]
+  },
+  "realia-un-puerto-en-el-cuadro": {
+    "words": [
+      [
+        "arribar",
+        "llegar a un puerto o destino",
+        "⚓"
+      ],
+      [
+        "la nave",
+        "el barco, en este contexto",
+        "🚢"
+      ],
+      [
+        "encauzar",
+        "organizar o dirigir una actividad",
+        "🧭"
+      ]
+    ],
+    "practice": [
+      "«En este muelle arriban los barcos de carga». ¿Qué sucede en el muelle?",
+      "Llegan barcos de carga.",
+      "Se construyen barcos de carga.",
+      "Salen los barcos en su primer viaje.",
+      "Arribar marca la llegada, no el comienzo del viaje."
+    ]
+  },
+  "realia-una-final-en-espanol": {
+    "words": [
+      [
+        "decisivo",
+        "que puede determinar el resultado",
+        "🏁"
+      ],
+      [
+        "vencer",
+        "ganar frente a un rival",
+        "🏆"
+      ],
+      [
+        "partir como favorito",
+        "empezar con más expectativas de ganar",
+        "⭐"
+      ]
+    ],
+    "practice": [
+      "«El equipo partió como favorito y quedó fuera en la primera ronda». ¿Qué contraste hay?",
+      "Se esperaba que ganara, pero salió pronto de la competición.",
+      "Ganó la primera ronda sin que nadie lo esperara.",
+      "Se supo que era el favorito después de quedar eliminado.",
+      "Partir como favorito describe la expectativa al principio, no el resultado."
+    ]
+  },
+  "realia-el-regalo-de-cumpleanos": {
+    "words": [
+      [
+        "apetecer",
+        "tener ganas de hacer o tomar algo",
+        "✨"
+      ],
+      [
+        "adivinar",
+        "intentar acertar sin saber la respuesta",
+        "❔"
+      ],
+      [
+        "se dice de…",
+        "expresión para aclarar a quién o a qué se aplica una palabra",
+        "💬"
+      ]
+    ],
+    "practice": [
+      "«No me apetece salir, pero puedo pasar un rato si quieres». ¿Qué distingue la persona?",
+      "Sus ganas de salir y su disposición a ir de todos modos.",
+      "La hora de salir y la hora de regresar.",
+      "Una invitación pasada y una que acaba de recibir.",
+      "Apetecer expresa ganas. La otra parte indica que aún contempla la posibilidad."
+    ]
+  },
+  "realia-vestirse-para-la-fiesta": {
+    "words": [
+      [
+        "en torno a",
+        "cerca de una cantidad aproximada",
+        "🎯"
+      ],
+      [
+        "el chaleco",
+        "prenda sin mangas que cubre el torso",
+        "🦺"
+      ],
+      [
+        "en conjunto",
+        "considerando todas las partes a la vez",
+        "🧩"
+      ],
+      [
+        "la piel",
+        "cuero, al hablar del material de una prenda",
+        "🧵"
+      ]
+    ],
+    "practice": [
+      "«El abrigo cuesta en torno a 100 euros». ¿Cómo conviene anotar el precio?",
+      "Unos 100 euros.",
+      "100 euros exactos, sin variación.",
+      "100 euros más de lo que costaba antes.",
+      "En torno a introduce una cantidad aproximada."
+    ]
+  },
+  "realia-la-ciudad-y-sus-oficios": {
+    "words": [
+      [
+        "propiciar",
+        "crear condiciones favorables para que ocurra algo",
+        "🌱"
+      ],
+      [
+        "albergar",
+        "dar cabida o espacio a personas o cosas",
+        "🏠"
+      ],
+      [
+        "poner en valor",
+        "destacar la importancia de algo",
+        "🔎"
+      ],
+      [
+        "la maqueta",
+        "modelo que representa algo a menor escala",
+        "🏗️"
+      ]
+    ],
+    "practice": [
+      "«El mercado propició el crecimiento del barrio». ¿Qué relación expresa la frase?",
+      "El mercado creó condiciones que favorecieron el crecimiento.",
+      "El crecimiento obligó al mercado a cerrar.",
+      "El mercado se construyó para detener el crecimiento.",
+      "Propiciar indica que algo facilita que ocurra otra cosa."
+    ]
+  },
+  "realia-de-oyente-a-creador": {
+    "words": [
+      [
+        "hacer ilusión",
+        "dar alegría o entusiasmo al pensar en algo",
+        "✨"
+      ],
+      [
+        "la novedad",
+        "algo nuevo que se va a anunciar o incorporar",
+        "🗞️"
+      ],
+      [
+        "detrás de un proyecto",
+        "a cargo de hacerlo posible",
+        "🛠️"
+      ],
+      [
+        "dar contexto",
+        "aportar información para que se entienda mejor lo que sigue",
+        "🔎"
+      ]
+    ],
+    "practice": [
+      "«Antes de anunciar el cambio, quiero dar un poco de contexto». ¿Qué cabe esperar que haga primero?",
+      "Que explique la situación en la que se tomó la decisión.",
+      "Que dé por hecho que todos conocen la situación.",
+      "Que publique el anuncio antes de explicar los antecedentes.",
+      "Dar contexto ayuda al público a interpretar lo que se le va a contar."
+    ]
+  },
+  "realia-un-dato-sobre-las-costas": {
+    "words": [
+      [
+        "la referencia",
+        "punto que se toma como base de una comparación",
+        "📍"
+      ],
+      [
+        "el funcionario",
+        "persona que trabaja en la administración pública",
+        "🏛️"
+      ],
+      [
+        "revisar un estudio",
+        "volver a examinar una investigación",
+        "🔎"
+      ],
+      [
+        "en promedio",
+        "considerando el valor medio de varias medidas",
+        "📊"
+      ]
+    ],
+    "practice": [
+      "«Las mediciones quedaron dos centímetros por debajo de la referencia». ¿Qué indica la referencia?",
+      "El valor con el que se comparan las mediciones.",
+      "El valor más alto de todas las mediciones.",
+      "La diferencia entre cada par de mediciones.",
+      "La referencia es el punto de partida de la comparación."
+    ]
+  },
+  "realia-un-retrato-y-una-promesa": {
+    "words": [
+      [
+        "la pintura virreinal",
+        "pintura realizada en la época de los virreinatos",
+        "🖼️"
+      ],
+      [
+        "encargar una obra",
+        "pedir que alguien realice una obra",
+        "🖌️"
+      ],
+      [
+        "el lugar de tránsito",
+        "lugar en el que se permanece solo durante una etapa",
+        "🚪"
+      ],
+      [
+        "ataviada",
+        "vestida o adornada para una ocasión",
+        "👗"
+      ],
+      [
+        "el escudo",
+        "emblema que representa a una familia o institución",
+        "🛡️"
+      ]
+    ],
+    "practice": [
+      "«La familia encargó un retrato a la artista local». ¿Qué papel cumple la familia?",
+      "Solicita la obra; la artista la realiza.",
+      "Realiza la obra y se la ofrece a la artista.",
+      "Examina la obra después de que otra persona la encargue.",
+      "Encargar separa a quien solicita una obra de quien la ejecuta."
+    ]
+  },
+  "realia-lo-que-conserva-un-biombo": {
+    "words": [
+      [
+        "la pervivencia",
+        "la continuidad de algo a través del tiempo",
+        "⏳"
+      ],
+      [
+        "vigente",
+        "que sigue en uso o tiene validez",
+        "✅"
+      ],
+      [
+        "la raíz",
+        "el origen de una costumbre o una forma",
+        "🌱"
+      ],
+      [
+        "la fermentación",
+        "transformación de una sustancia por la acción de microorganismos",
+        "🫙"
+      ],
+      [
+        "asociado a",
+        "relacionado con algo dentro de un contexto",
+        "🔗"
+      ]
+    ],
+    "practice": [
+      "«La danza sigue vigente, aunque ahora se usa otra música». ¿Qué diferencia hay entre vigente e intacta?",
+      "La danza sigue practicándose, aunque parte de ella cambió.",
+      "La danza se practica exactamente como antes.",
+      "La danza perdió toda relación con la tradición descrita.",
+      "Vigente señala que algo continúa en uso. No implica que cada detalle se conserve igual."
+    ]
+  },
+  "realia-guardar-la-memoria": {
+    "words": [
+      [
+        "lo trascendente",
+        "lo que se considera más allá de la experiencia cotidiana o material",
+        "✨"
+      ],
+      [
+        "la cosmogonía",
+        "relato o sistema de ideas sobre el origen del mundo",
+        "🌌"
+      ],
+      [
+        "la cestería",
+        "arte de tejer cestas y otros objetos con fibras",
+        "🧺"
+      ],
+      [
+        "dejar constancia",
+        "registrar algo para que quede documentado",
+        "📝"
+      ],
+      [
+        "descifrar",
+        "averiguar el significado de signos o mensajes",
+        "🔍"
+      ]
+    ],
+    "practice": [
+      "«Las notas dejaron constancia de quién asistió, aunque nadie recuerda ya la reunión». ¿Qué función cumplieron?",
+      "Conservaron un registro que permite consultar lo ocurrido.",
+      "Propusieron una explicación de por qué debió celebrarse la reunión.",
+      "Sustituyeron la reunión por una conversación informal.",
+      "Dejar constancia indica que queda un registro, aunque el recuerdo personal se pierda."
+    ]
+  },
+  "realia-despues-del-incendio": {
+    "words": [
+      [
+        "en lo que va del año",
+        "desde el comienzo del año hasta el momento del informe",
+        "🗓️"
+      ],
+      [
+        "la superficie quemada",
+        "extensión de terreno afectada por el fuego",
+        "🗺️"
+      ],
+      [
+        "favorecer",
+        "hacer más probable que algo ocurra",
+        "↗️"
+      ],
+      [
+        "verse obligado a",
+        "tener que hacer algo por las circunstancias",
+        "🚪"
+      ],
+      [
+        "la recuperación",
+        "proceso de volver a un estado mejor después de un daño",
+        "🌱"
+      ]
+    ],
+    "practice": [
+      "«El viento favoreció la propagación del fuego». ¿Qué alcance tiene esa afirmación?",
+      "El viento facilitó que el fuego se extendiera.",
+      "El viento se identifica como la causa que inició el fuego.",
+      "El viento se presenta como consecuencia de la propagación.",
+      "Favorecer significa facilitar o aumentar la probabilidad de algo. No equivale a identificar su causa inicial."
+    ]
+  }
+};
   const vocabIcons = {
     beg11a: ["🏫", "🎒", "🎓", "🗓️"],
     beg13a: ["👪", "⬆️", "👯", "🤝"],
@@ -2339,6 +3546,196 @@ window.practicas = [
     return box;
   }
 
+  function vocabularyList(entries) {
+    const glossary = node("dl", undefined, { className: "vocab visual-glossary" });
+    for (const [term, meaning, symbol] of entries) {
+      const group = node("div", undefined, { className: "vocab-entry" });
+      const label = node("dt", undefined, { lang: "es" });
+      const icon = node("span", symbol, { className: "vocab-icon" });
+      icon.setAttribute("aria-hidden", "true");
+      label.append(icon, node("span", term));
+      group.append(label, node("dd", meaning));
+      glossary.append(group);
+    }
+    return glossary;
+  }
+
+  function vocabularyPractice(prompt, answer, distractors, explanation, bilingual) {
+    const box = node("section", undefined, { className: "vocab-practice" });
+    const heading = node("h3", bilingual("El vocabulario en contexto", "Vocabulary in context"));
+    const situation = node("p", prompt, { id: "vocab-situation" });
+    const buttons = node("div", undefined, { className: "vocab-options" });
+    buttons.setAttribute("role", "group");
+    buttons.setAttribute("aria-labelledby", situation.id);
+    const feedback = node("p", undefined, { className: "vocab-feedback", hidden: true });
+    feedback.setAttribute("role", "status");
+
+    for (const choice of shuffle([answer, ...distractors])) {
+      const option = node("button", choice, { type: "button" });
+      option.setAttribute("aria-pressed", "false");
+      option.addEventListener("click", () => {
+        const correct = choice === answer;
+        for (const button of buttons.children) {
+          button.setAttribute("aria-pressed", String(button === option));
+          button.removeAttribute("data-result");
+        }
+        option.dataset.result = correct ? "correct" : "retry";
+        feedback.hidden = false;
+        feedback.replaceChildren(
+          node("strong", correct ? bilingual("Eso es. ", "That’s it. ") : bilingual("Prueba otra vez. ", "Try again. ")),
+          document.createTextNode(explanation)
+        );
+      });
+      buttons.append(option);
+    }
+    box.append(heading, situation, buttons, feedback);
+    return box;
+  }
+
+  function vocabularyMatch(entries, size, bilingual) {
+    const box = node("section", undefined, { className: "vocab-match" });
+    const heading = node("h3", bilingual("Encuentra la pareja", "Find the match"));
+    const instruction = node("p", bilingual(
+      "Elige una palabra y su significado.", "Choose a word and then its meaning."
+    ));
+    const board = node("div", undefined, { className: "match-board" });
+    const terms = node("div", undefined, { className: "match-column" });
+    const meanings = node("div", undefined, { className: "match-column" });
+    terms.setAttribute("role", "group");
+    terms.setAttribute("aria-label", bilingual("Palabras", "Words"));
+    meanings.setAttribute("role", "group");
+    meanings.setAttribute("aria-label", bilingual("Significados", "Meanings"));
+    const controls = node("div", undefined, { className: "match-controls" });
+    const progress = node("progress", undefined, { max: size, value: 0 });
+    progress.setAttribute("aria-label", bilingual("Parejas encontradas", "Matches found"));
+    const score = node("span", undefined, { className: "match-count" });
+    const restart = node("button", bilingual("Otra ronda", "New round"), {
+      type: "button", className: "button secondary"
+    });
+    const status = node("p", undefined, { className: "match-status" });
+    status.setAttribute("role", "status");
+    const newDeck = () => shuffle(entries.map(([term, meaning, icon], id) => ({ term, meaning, icon, id })));
+    let deck = newDeck();
+    let selected;
+    let matches;
+
+    function updateScore() {
+      progress.value = matches;
+      score.textContent = matches + " / " + size;
+    }
+
+    function startRound(focus) {
+      const round = deck.slice(0, size);
+      // Rotate the deck so successive rounds cover the entire word bank.
+      deck = [...deck.slice(size), ...round];
+      selected = undefined;
+      matches = 0;
+      const termButtons = round.map(entry => {
+        const button = node("button", undefined, { type: "button", lang: "es" });
+        const icon = node("span", entry.icon, { className: "match-icon" });
+        icon.setAttribute("aria-hidden", "true");
+        button.append(icon, node("span", entry.term));
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          if (selected) selected.button.setAttribute("aria-pressed", "false");
+          selected = { entry, button };
+          button.setAttribute("aria-pressed", "true");
+          status.textContent = bilingual("Ahora elige un significado.", "Now choose a meaning.");
+        });
+        return button;
+      });
+      const meaningButtons = shuffle(round).map(entry => {
+        const button = node("button", entry.meaning, { type: "button" });
+        button.addEventListener("click", () => {
+          if (!selected) {
+            status.textContent = bilingual("Elige primero una palabra.", "Choose a word first.");
+            return;
+          }
+          if (selected.entry.id !== entry.id) {
+            status.textContent = bilingual("Prueba con otro significado.", "Try a different meaning.");
+            return;
+          }
+
+          selected.button.setAttribute("aria-pressed", "false");
+          selected.button.dataset.matched = "";
+          button.dataset.matched = "";
+          selected.button.disabled = true;
+          button.disabled = true;
+          selected = undefined;
+          matches++;
+          updateScore();
+          status.textContent = matches === size
+            ? bilingual("¡Ronda completa! Prueba ahora la situación.", "Round complete! Now try the situation.")
+            : bilingual("¡Pareja correcta! Elige otra palabra.", "Match found! Choose another word.");
+          (termButtons.find(term => !term.disabled) || restart).focus();
+        });
+        return button;
+      });
+      terms.replaceChildren(...termButtons);
+      meanings.replaceChildren(...meaningButtons);
+      status.textContent = "";
+      updateScore();
+      if (focus) termButtons[0].focus();
+    }
+
+    restart.addEventListener("click", () => startRound(true));
+    board.append(terms, meanings);
+    controls.append(progress, score, restart);
+    box.append(heading, instruction, board, controls, status);
+    startRound(false);
+    return box;
+  }
+
+  function vocabularyChallenge(entries, lesson, support, bilingual) {
+    const box = node("section", undefined, { className: "vocab-challenge" });
+    const title = node("h3", bilingual("Reto de vocabulario", "Vocabulary challenge"));
+    const menu = node("div", undefined, { className: "vocab-modes" });
+    menu.setAttribute("role", "group");
+    menu.setAttribute("aria-label", bilingual("Modo de práctica", "Practice mode"));
+    const match = vocabularyMatch(entries, lesson.level < 2 ? 3 : 4, bilingual);
+    const [prompt, answer, one, two, explanation] = support.practice;
+    const apply = vocabularyPractice(prompt, answer, [one, two], explanation, bilingual);
+    const modes = [
+      [bilingual("Emparejar", "Match"), match],
+      [bilingual("Aplicar en contexto", "Use in context"), apply]
+    ];
+    const buttons = modes.map(([label,panel], index) => {
+      const button = node("button", label, { type: "button", className: "button secondary" });
+      panel.id = "vocab-mode-" + index;
+      button.setAttribute("aria-controls", panel.id);
+      button.addEventListener("click", () => choose(index));
+      return button;
+    });
+    function choose(index) {
+      modes.forEach(([,panel], i) => {
+        panel.hidden = i !== index;
+        buttons[i].setAttribute("aria-pressed", String(i === index));
+      });
+    }
+    menu.append(...buttons);
+    box.append(title, menu, match, apply);
+    choose(0);
+    return box;
+  }
+
+  function vocabularyPrep(lesson, bilingual) {
+    const existing = lesson.vocab.split("; ").map((entry, index) => [
+      ...entry.split("|"), (lesson.icons || vocabIcons[lesson.id])[index]
+    ]);
+    const support = listeningVocabulary[lesson.id];
+    const vocab = node("details", undefined, { open: true });
+    const heading = node("summary", bilingual("Vocabulario clave", "Key vocabulary"));
+    const compact = lesson.level < 2;
+    vocab.append(heading, vocabularyList(compact ? [...existing, ...support.words] : existing));
+    if (!compact) {
+      const extra = node("details", undefined, { className: "vocab-extra" });
+      const extraTitle = bilingual("Más vocabulario del audio", "More vocabulary from the audio");
+      extra.append(node("summary", extraTitle + " (" + support.words.length + ")"), vocabularyList(support.words));
+      vocab.append(extra);
+    }
+    return [vocab, vocabularyChallenge([...existing, ...support.words], lesson, support, bilingual)];
+  }
+
   function showLesson(lesson) {
     releaseRecording();
     const english = lesson.level === 0;
@@ -2356,20 +3753,8 @@ window.practicas = [
 
     const steps = node("div", undefined, { className: "stack" });
     const prep = node("section", undefined, { className: "panel", lang });
-    const vocab = node("details", undefined, { open: true });
-    const glossary = node("dl", undefined, { className: "vocab visual-glossary" });
-    lesson.vocab.split("; ").forEach((entry, index) => {
-      const [term, meaning] = entry.split("|");
-      const group = node("div", undefined, { className: "vocab-entry" });
-      const label = node("dt", undefined, { lang: "es" });
-      const icon = node("span", (lesson.icons || vocabIcons[lesson.id])[index], { className: "vocab-icon" });
-      icon.setAttribute("aria-hidden", "true");
-      label.append(icon, node("span", term));
-      group.append(label, node("dd", meaning));
-      glossary.append(group);
-    });
-    vocab.append(node("summary", bilingual("Vocabulario útil", "Useful vocabulary")), glossary);
-    prep.append(node("h2", bilingual("Antes de escuchar", "Before you listen")), node("p", lesson.warmup), vocab);
+    prep.append(node("h2", bilingual("Antes de escuchar", "Before you listen")),
+      node("p", lesson.warmup), ...vocabularyPrep(lesson, bilingual));
 
     const player = node("section", undefined, { className: "panel player", lang });
     const listenTitle = node("h2", bilingual("Primera escucha", "First listen"));
