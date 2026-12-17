@@ -3,19 +3,582 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102d3c">
+  <meta name="theme-color" content="#07152a">
   <title>Sintonía | Laboratorio de escucha</title>
-  <link rel="stylesheet" href="estilos.css">
-  <script defer src="practicas.js"></script>
-  <script defer src="sitio.js"></script>
+  <style>
+:root {
+  color-scheme: light;
+  font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+  --navy: #0b1e38;
+  --knight: url("data:image/webp;base64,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");
+  --navy-deep: #07152a;
+  --navy-mid: #17375e;
+  --columbia: #b9d9eb;
+  --columbia-bright: #91c7e4;
+  --ink: #142741;
+  --muted: #405974;
+  --link: #174b77;
+  --line: #b0c4d5;
+  --tint: #e5f2fa;
+  --paper: #fff;
+  --surface: #f1f6fb;
+  background: var(--surface);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.55; }
+button, textarea { font: inherit; }
+a { color: var(--link); text-underline-offset: .18em; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #196099; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.skip { position: fixed; z-index: 5; top: .75rem; left: .75rem; transform: translateY(-180%); color: var(--navy); background: var(--columbia); padding: .65rem .9rem; border-radius: .25rem; }
+.skip:focus { transform: translateY(0); }
+.wrap { width: min(76rem, calc(100% - clamp(2rem, 7vw, 6rem))); margin-inline: auto; }
+.top { background: var(--navy-deep); border-bottom: 3px solid var(--columbia-bright); color: var(--columbia); }
+.top .wrap, .footer { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; }
+.top .wrap { padding-block: .88rem; }
+.top span { font-size: .86rem; font-weight: 650; }
+.brand { color: #fff; font-family: Georgia, serif; font-weight: 700; font-size: 1.45rem; text-decoration: none; }
+.brand:focus-visible, .intro a:focus-visible, .player :focus-visible { outline-color: var(--columbia-bright); }
+
+.hero, .intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: var(--navy);
+  border-radius: .72rem;
+}
+.hero::before, .intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(90deg, #0b1e38 13%, #0b1e38fa 34%, #0b1e3890 62%, #0b1e3822 100%), var(--knight);
+  background-position: center, right 43%;
+  background-size: cover, auto max(135%, 365px);
+  background-repeat: no-repeat;
+  opacity: .82;
+}
+.hero::after, .intro::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--columbia-bright), var(--columbia) 44%, transparent);
+}
+.hero {
+  display: grid;
+  align-content: center;
+  min-height: clamp(17rem, 30vw, 24rem);
+  margin-block: clamp(1rem, 3.5vw, 2.35rem) clamp(1.6rem, 4vw, 2.9rem);
+  padding: clamp(1.5rem, 5.5vw, 4.5rem);
+}
+.hero h1 {
+  max-width: 13ch;
+  font: 500 clamp(2.9rem, 7.6vw, 6rem)/.995 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.hero p { max-width: 46ch; margin: 1.05rem 0 0; color: #ebf5fd; font-size: clamp(1rem, 1.6vw, 1.12rem); }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3.45rem); margin: 0; letter-spacing: -.035em; }
+h2 { margin: 0 0 .8rem; font-size: 1.42rem; letter-spacing: -.018em; }
+h3 { margin: 0; }
+p { overflow-wrap: anywhere; }
+.subtle { color: var(--muted); }
+.levels { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .7rem 1.35rem; padding: .55rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--tint); }
+.levels button { flex: 1 0 auto; min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; color: var(--navy); font-weight: 650; }
+.levels button:hover { background: var(--columbia); }
+.levels button[aria-pressed="true"] { color: #fff; background: var(--navy); border-color: var(--navy); }
+.cards { display: grid; gap: .85rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: .6rem; padding: clamp(1rem, 2.2vw, 1.45rem); }
+.card { position: relative; display: flex; flex-direction: column; min-height: 11.6rem; border-top: 4px solid var(--columbia-bright); box-shadow: 0 4px 12px #0b1e380b; }
+.card:hover, .card:focus-within { border-top-color: var(--link); box-shadow: 0 7px 18px #0b1e381b; }
+.card h3 { margin-right: 1.25rem; }
+.card h3 a { color: var(--navy); text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; }
+.card:hover h3 a, .card:focus-within h3 a { text-decoration: underline; }
+.card p { margin: .65rem 0; }
+.card .subtle { margin: auto 0 0; padding-top: .65rem; border-top: 1px solid #d3e0eb; font-size: .88rem; }
+.intro { margin-block: 1.25rem 1rem; padding: clamp(1.2rem, 3.3vw, 2.4rem); }
+.intro::before { opacity: .46; }
+.intro p { margin: .65rem 0 0; color: #e3f1fa; }
+.back { display: inline-block; margin-bottom: .8rem; color: var(--columbia); font-weight: 650; }
+.intro + .panel { margin-bottom: 1rem; border-left: 4px solid var(--columbia-bright); }
+.workspace { display: grid; grid-template-columns: minmax(14rem, .75fr) minmax(0, 1.25fr); gap: 1rem; align-items: start; }
+.player { position: sticky; top: .75rem; background: var(--navy); border-color: var(--navy); color: #fff; }
+.player .subtle, .player a { color: var(--columbia); }
+.stack { display: grid; gap: .9rem; }
+.player p, .panel p { margin-top: .45rem; }
+audio { display: block; width: 100%; margin-block: 1rem .8rem; }
+.source { font-size: .85rem; margin-bottom: 0; }
+details summary { cursor: pointer; font-weight: 700; color: var(--link); }
+.vocab { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .35rem .8rem; margin-bottom: 0; }
+.vocab dt { font-weight: 700; }
+.vocab dd { margin: 0; }
+label.note { display: block; margin-top: .75rem; font-weight: 650; }
+textarea { display: block; width: 100%; min-height: 3.85rem; margin-top: .3rem; padding: .65rem; border: 1px solid #627f9a; border-radius: .38rem; background: #fbfdff; color: var(--ink); resize: vertical; }
+progress { display: block; width: 100%; height: .65rem; accent-color: var(--columbia-bright); border-radius: .3rem; overflow: hidden; background: #3b5373; }
+progress::-webkit-progress-bar { background: #3b5373; }
+progress::-webkit-progress-value { background: var(--columbia-bright); }
+progress::-moz-progress-bar { background: var(--columbia-bright); }
+.button { min-height: 2.75rem; border: 1px solid var(--navy); border-radius: .35rem; padding: .55rem 1rem; background: var(--navy); color: #fff; font-weight: 700; }
+.button:hover { background: var(--navy-mid); }
+.button:disabled { cursor: default; background: #e6edf5; border-color: #aebfd0; color: #455e78; }
+.button.secondary { background: var(--tint); color: var(--navy); }
+.button.secondary:hover { background: var(--columbia); }
+.question { min-inline-size: 0; }
+.quiz { display: grid; gap: .85rem; }
+.quiz h2 { margin-bottom: 0; }
+fieldset { margin: 0; }
+legend { font-weight: 750; padding-inline: .25rem; }
+.choice { display: flex; gap: .65rem; padding: .52rem .6rem; align-items: baseline; border-radius: .35rem; border: 1px solid transparent; cursor: pointer; }
+.choice:hover { background: var(--tint); }
+.choice:has(:checked) { background: var(--tint); border-color: #52799b; }
+.choice input { accent-color: var(--navy-mid); }
+.feedback { background: var(--tint); border-left: 3px solid #52799b; border-radius: .25rem; margin-top: .75rem; padding: .8rem; }
+.feedback p { margin: .4rem 0; }
+.feedback h3 { font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.footer { margin-top: 1.7rem; border-top: 1px solid var(--line); padding-block: 1.2rem; color: var(--muted); font-size: .88rem; }
+@media (max-width: 960px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 670px) {
+  .hero::before, .intro::before {
+    background-image: linear-gradient(90deg, #0b1e38f5, #0b1e38b8 75%, #0b1e3866), var(--knight);
+    background-position: center, 85% 42%;
+  }
+  .workspace { grid-template-columns: 1fr; }
+  .player { position: static; }
+  .top .wrap, .footer { flex-wrap: wrap; }
+}
+@media (max-width: 445px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+}
+@media (forced-colors: active) {
+  .button, .levels button { border: 1px solid ButtonText; }
+  .levels button[aria-pressed="true"], .choice:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+  </style>
 </head>
 <body>
   <a class="skip" href="#principal">Saltar al contenido</a>
   <header class="top"><div class="wrap"><a class="brand" href="#inicio">Sintonía</a><span>Prospect High School</span></div></header>
   <main class="wrap" id="principal" tabindex="-1">
-    <div id="app"></div>
+    <div id="app"><p class="subtle">Abre la página publicada para cargar las prácticas.</p></div>
     <noscript>Activa JavaScript para abrir las prácticas.</noscript>
   </main>
   <footer class="wrap footer">Prospect High School · Español <span>Laboratorio de escucha</span></footer>
+  <script>
+/* Each question stores a prompt, key, three distractors, skill, and feedback in both languages. */
+window.practicas = [
+["beg11a","La escuela y lo que viene después","Español 1 · U4 · Un colegio para todo el mundo","Daniela R. · Lima, Perú","Sort these actions into past, present and future before listening: terminar, prepararse, pensar estudiar.","el colegio|school; prepararse|to get ready; el examen de admisión|entrance exam; planear|to plan",[
+["What is Daniela doing now?","Preparing for a university entrance exam","Finishing her last year at school","Taking business classes at a university","Waiting for the result of an entrance exam","Distinguir una acción actual de planes y hechos pasados|Distinguish a current action from past events and plans","Ya acabó el colegio. Se está preparando para el examen y aún no ha empezado la carrera. No habla de resultados.","She finished school and is preparing for the exam. Business is a plan, and she does not mention any results."],
+["When did she finish school?","Last year","Earlier this year","Two years ago","She expects to finish next year","Identificar una referencia de tiempo|Identify a time reference","Dice que terminó el colegio el año pasado. Lo de ahora es la preparación para entrar a la universidad.","She says she finished school last year. Getting ready for university is what she is doing now."],
+["What does she plan to study at the university?","Business administration","Education","Law","Engineering","Identificar un área de estudios anunciada|Identify a stated field of study","Al final nombra administración de empresas. Las otras carreras no aparecen.","She names business administration at the end. She does not mention the other fields."]]],
+["beg13a","Hermanas y hermanos","Español 1 · U2 · Amigos y familiares","Libia J. · Ciudad de México, México","Draw a quick key for older sibling, younger sibling and twin. Use it to label what you hear.","hermanos|siblings; mayor|older or oldest; gemela|twin sister; llevarse bien|get along well",[
+["Which description fits Libia’s family?","Eight siblings, including one brother","Eight siblings, including one sister","Seven siblings altogether","Eight sisters and one brother","Relacionar una cifra con el grupo correcto|Match a number to the right group","Son ocho en total: siete hermanas y un hermano. Los ocho ya incluyen al hermano.","There are eight altogether: seven sisters and one brother. The brother is already included in the eight."],
+["How much older is her oldest sister?","Ten years","Two years","Eight years","They are the same age","Asignar una diferencia de edad a la persona correcta|Match an age difference to the right person","Los diez años corresponden a la mayor. Los dos corresponden a otra hermana y la gemela tiene su misma edad.","Ten years refers to the oldest sister. Two years refers to another sister, and the twin is the same age."],
+["Which sister does Libia say she gets along with best?","Her twin","Her oldest sister","The sister two years older than she is","The sister just younger than she is","Reconocer a quién se refiere una descripción personal|Identify the person described in a personal statement","Libia dice que con su gemela se lleva mejor. Menciona a otras hermanas para hablar de las edades.","Libia says she gets along best with her twin. She mentions the other sisters while explaining their ages."]]],
+["beg05a","Un fin de semana con tiempo","Español 2 · U5 · Mi tiempo libre","Alfredo C. · Monterrey, México","Make two columns: people and activities. Be ready to connect one person or group to an activity.","dedicar|to devote; los fines de semana|on weekends; el jardín|yard or garden; si queda tiempo|if there is time left",[
+["Who does Alfredo set aside most of the weekend for?","His family","His friends","His classmates","His coworkers","Reconocer la prioridad en un plan cotidiano|Recognize the priority in an everyday plan","Abre diciendo que dedica el fin de semana a la familia. Los amigos quedan para más tarde si surge la oportunidad.","He opens by saying he sets weekends aside for family. Friends come up as a possibility later on."],
+["What might he do with his children at home?","Play in the yard","Watch a movie in the yard","Have friends over to play soccer","Study together in the house","Vincular una actividad con el lugar y las personas|Match an activity to its setting and participants","Jugar en el jardín es lo que asocia con sus hijos. El cine y ver un partido aparecen como actividades aparte.","He connects playing in the yard with his children. The movies and watching a match come up separately."],
+["When might he meet up with friends?","In the evening, if he gets the chance","In the morning, before studying","In the afternoon, whenever there is a soccer match","Once he is done working on Friday","Reconocer cuándo una actividad es solo una posibilidad|Identify a time and recognize that a plan is tentative","Menciona reunirse con amigos por la noche si hay oportunidad. No fija día ni vincula la reunión con el partido.","He mentions meeting friends at night if he has the chance. He gives no specific day and does not tie the meeting to a match."]]],
+["int22a","Algo de comer en el colegio","Español 1 · U4 · Un colegio para todo el mundo / Español 2 · U6 · ¡Buen provecho!","Beatriz T. · Ciudad de México, México","Think of two things you might order at a café: one to eat and one to drink.","servir|to serve; el cuernito|croissant; relleno|filled; los hongos|mushrooms",[
+["Where is the café Beatriz likes?","At her school","Near her school but off campus","By her home","At her workplace","Localizar un lugar conocido|Locate a familiar place","Dice que le gusta la cafetería de su escuela. No la ubica fuera de la escuela, en casa ni en el trabajo.","She calls it her school cafeteria. She does not locate it off campus, at home or at work."],
+["Which drink does she say is especially good?","Coffee","Hot chocolate","Tea","Juice","Reconocer una bebida en una recomendación oral|Recognize a drink in a spoken recommendation","Dice que sirven un café delicioso. Los otros alimentos que la entusiasman son los cuernitos.","She says they serve delicious coffee. The other items she praises are the croissants."],
+["Which filling matches the croissants she describes?","Mushrooms, cheese and ham","Mushrooms, cheese and chicken","Ham, cheese and tomatoes","Mushrooms, tomatoes and ham","Distinguir ingredientes en una enumeración|Distinguish ingredients in a short list","Enumera hongos, queso y jamón. El pollo y el tomate no aparecen en su descripción.","She lists mushrooms, cheese and ham. Neither chicken nor tomatoes are part of her description."]]],
+["int08c","Rumbo al Zócalo","Español 3 Honors · U1 L1 · Así es mi barrio","Carlos P. · Ciudad de México, México","Dibuja una ruta con tres casillas: inicio, transbordo y destino. Ubica cada lugar cuando lo oigas.","el camión|autobús, en México; subir al metro|entrar al tren; bajarse|salir del vehículo; dirigirse|ir hacia un lugar",[
+["¿Qué medio de transporte se toma primero?","Un autobús","El metro","Un taxi","Un tren de las afueras","Identificar el primer paso de un recorrido|Identify the first step in a route","En esta grabación, camión es el autobús inicial. El metro viene después.","Here camión means the bus at the start. The subway comes afterward."],
+["¿Dónde debe subir al metro la persona?","En Insurgentes","En Zócalo","En Chapultepec","En la parada final del Zócalo","Distinguir un punto de transbordo del destino|Distinguish a transfer point from a destination","Carlos indica que se sube en Insurgentes y se baja en Zócalo. El comienzo de otro nombre se corrige enseguida.","Carlos says to board at Insurgentes and get off at Zócalo. He starts to say another name and immediately corrects himself."],
+["¿Qué estación confirma como parada final?","Zócalo","Insurgentes","Chapultepec","Insurgentes Sur","Reconocer una autocorrección en el habla|Recognize a spoken self-correction","La parada definitiva es Zócalo. Insurgentes es donde se sube e Insurgentes Sur aparece al inicio con el autobús.","Zócalo is the final stop. Insurgentes is where you board, and Insurgentes Sur comes up with the bus at the start."],
+["¿Dónde termina el recorrido?","En el centro de la ciudad","En las afueras de la ciudad","En el punto donde se tomó el autobús","En una terminal fuera de la ciudad","Identificar la ubicación que resulta de seguir indicaciones|Identify the location reached by following directions","Al bajar en Zócalo, Carlos sitúa al oyente en el centro. El punto inicial queda atrás y no menciona una terminal.","When you get off at Zócalo, Carlos places you downtown. The starting point is behind you, and he mentions no terminal."]]],
+["int14a","Un queso de Yucatán","Español 2 · U6 L2 · ¡Buen provecho!","Arturo A. · Ciudad de México, México","Separa mentalmente los nombres de ingredientes y los verbos que explican qué hacer con ellos.","rellenar|poner algo dentro; pasitas|uvas secas; carne molida|carne picada; harina|polvo usado para cocinar",[
+["¿Con qué región relaciona Arturo el plato?","Con Yucatán","Con Holanda","Con la Ciudad de México","Con el norte de México","Distinguir el lugar del plato del origen de un ingrediente|Distinguish a dish’s region from an ingredient’s origin","El plato se prepara en Yucatán. Holandés describe el queso, no el lugar donde se prepara el plato.","The dish is prepared in Yucatán. Dutch describes the cheese, not where the dish is prepared."],
+["¿Dónde va la carne molida?","Dentro del queso","En la salsa de harina","En un plato aparte","Solo encima, antes de servir","Relacionar una acción con su ingrediente|Link an action to the correct ingredient","La carne molida va en el relleno. La salsa se menciona aparte y lleva harina.","The ground meat goes inside the cheese. The sauce is separate and contains flour."],
+["¿Para qué se usa la harina?","Para hacer una salsa","Para cubrir el queso antes de cocinarlo","Para espesar la carne del relleno","Para preparar un pan de acompañamiento","Identificar la función de un ingrediente|Identify what an ingredient is used for","La harina se menciona al describir la salsa. No habla de pan ni de enharinar el queso o la carne.","Flour comes up in the description of the sauce. He does not mention bread or coating the cheese or meat with flour."],
+["¿Con qué se sirve el plato según Arturo?","Con vino","Con café","Con agua de frutas","Con cerveza","Reconocer un detalle al cierre de una descripción|Identify a detail at the end of a description","Cuando termina de describir el plato, dice que se sirve con vino. No propone las otras bebidas.","At the end of the description, he says it is served with wine. He does not suggest the other drinks."]]],
+["adv13a","Un sábado de jai alai","Español 3 Honors · Unidad preliminar · Ocio y planes","José A. · Ciudad de México, México","Haz dos columnas: equipo y acciones. Coloca en ellas lo que José menciona sobre el deporte.","la cancha|lugar de juego; la cesta|pieza con que lanza la pelota; amarrar|atar; pelotear|golpear o intercambiar la pelota",[
+["¿Cuándo dice José que suele disfrutar de este deporte?","El sábado","El viernes por la noche","El domingo","Después de clases entre semana","Identificar un día asociado con una actividad de ocio|Identify the day associated with a leisure activity","Al abrir el audio, sitúa el juego el sábado. No menciona otro día.","At the beginning he places the activity on Saturday. He does not name another day."],
+["¿Qué prenda o accesorio es azul?","La cinta que lleva a la cintura","Los tenis","El casco","La cesta","Asociar un color con el objeto que modifica|Match a color to the object it describes","Azul describe la cinta de la cintura. Los tenis, el casco y la cesta se mencionan aparte.","Blue describes the band around his waist. Shoes, helmet and basket are mentioned separately."],
+["¿Qué hace con la cesta?","Se la amarra","La deja junto a la pared","La usa para guardar el casco","La lleva en la cintura como adorno","Distinguir la función de un accesorio de otra acción cercana|Distinguish what happens to one piece of gear from a nearby detail","José dice que se pone y se amarra la cesta. La cintura corresponde a la cinta y la pared al calentamiento.","José says he puts on and straps the basket. The waist refers to the band, and the wall is used for warming up."],
+["¿Qué hace antes de correr y pelotear fuerte?","Calienta un poco con la pared","Cambia de cancha","Corre varias vueltas fuera de la cancha","Se quita el casco para calentar","Seguir dos pasos sucesivos de una rutina|Follow two successive steps in a routine","Menciona calentar con la pared antes de describir el juego intenso. No habla de vueltas, de cambiar de cancha ni de quitarse el casco.","He mentions warming up with the wall before describing the intense play. He does not mention laps, changing courts or removing his helmet."]]],
+["int30a","El plan que cambió","Español 3 Honors · Unidad preliminar · Estudios y ocupaciones","Leonardo G. · Ciudad de México, México","Traza una flecha entre un plan inicial y una decisión final. Reserva un espacio para la causa.","presentar un examen|hacer un examen; mi coco|algo que me asusta o cuesta mucho; enterarse|descubrir; irse a|decidir dedicarse a otra cosa",[
+["¿Qué le resultaba especialmente difícil en la secundaria?","Presentar exámenes de química","Preparar obras de teatro","Hacer prácticas de veterinaria","Elegir entre varias ciencias","Identificar la experiencia escolar que desencadena un relato|Identify the school experience that frames an account","Describe como horribles los exámenes de química de secundaria. Veterinaria y teatro aparecen como opciones posteriores.","He describes his secondary-school chemistry exams as awful. Veterinary medicine and theater appear as later options."],
+["¿Qué quería estudiar al principio?","Veterinaria","Teatro","Química","Educación","Distinguir un plan inicial de la decisión final|Distinguish the original plan from the final decision","Su plan inicial era veterinaria. Teatro es lo que eligió después y química era lo que quería evitar.","Veterinary medicine was his original plan. Theater was his later choice, and chemistry was what he wanted to avoid."],
+["¿Qué descubrimiento hizo que cambiara de plan?","Que en veterinaria tendría que estudiar química","Que no había un programa de veterinaria","Que teatro también exigía un examen de química","Que ya no podía inscribirse en teatro","Relacionar un cambio de decisión con su causa|Link a change of plan to its cause","Cambió de idea al saber que veterinaria incluía química. El audio no plantea falta de programas ni problemas de inscripción.","He changed his mind when he learned that veterinary medicine included chemistry. There is no mention of unavailable programs or registration problems."],
+["Cuando dice que química era su «coco», ¿qué quiere decir?","Que le daba miedo o se le hacía muy difícil","Que era la materia que eligió como carrera","Que la encontraba más fácil que teatro","Que le gustaba a pesar de los exámenes","Inferir una expresión cotidiana por el contexto|Infer an everyday expression from context","Antes califica de horribles los exámenes y después evita una carrera por la química. Esas dos pistas muestran rechazo o miedo.","He calls the exams awful and then avoids a degree because of chemistry. Those clues point to fear or difficulty."]]],
+["adv21c","Una cita incómoda","College Intermediate · Las relaciones personales","Mónica V. · La Paz, Bolivia","Piensa cómo se nota en un relato la diferencia entre una incomodidad pasajera y algo que hace cambiar de decisión.","recoger a alguien|pasar a buscarlo; estar incómoda|no sentirse a gusto; pertenecer|formar parte; aguantar|soportar",[
+["¿Qué complicó el encuentro antes de salir?","Él llegó cuando ella todavía no estaba lista.","Ella llegó tarde al restaurante.","Él había reservado para otra noche.","Ella pensaba que iban a reunirse con amigos.","Reconstruir el comienzo de un encuentro|Reconstruct the start of an encounter","El muchacho llegó demasiado pronto a recogerla y ella aún no estaba lista. El problema ocurre antes del restaurante.","The young man arrived too early to pick her up and she was not ready. This happened before they got to the restaurant."],
+["¿Qué le incomodó al principio de la conversación?","Que él le hiciera preguntas personales sobre su familia.","Que él evitara hablar de cualquier tema personal.","Que él no quisiera contarle nada de su día.","Que él criticara la comida que ella había pedido.","Identificar la causa de una reacción|Identify what prompted a reaction","Mónica presenta las preguntas sobre sus padres como el primer tema que la incomoda. Las exigencias aparecen después.","Mónica describes questions about her parents as the first thing that makes her uneasy. His demands come later."],
+["¿Por qué le habló él de su religión?","Para explicarle qué esperaba que ella cambiara para estar con él.","Para contarle por qué sus padres no iban a conocerla.","Para preguntarle si podía celebrar sus propias tradiciones en casa.","Para aclarar por qué había elegido ese restaurante.","Relacionar una explicación con la conducta que pretende justificar|Link an explanation to the behavior it is meant to justify","Después de mencionar la religión él enumera cambios que espera en la ropa, el arreglo y el baile. No lo liga ni al restaurante ni a sus padres.","After mentioning religion, he lists changes he expects in her clothing, appearance and dancing. He does not connect it to the restaurant or his parents."],
+["¿Qué quería hacer Mónica al final?","Volver a casa y terminar la cita cuanto antes.","Quedarse para explicar sus propias creencias.","Proponer otra salida en un lugar más cómodo.","Llamar a su familia para que se uniera a la cena.","Interpretar la intención final a partir de una reacción|Interpret the speaker’s final intention from her reaction","Dice que quería que la llevaran a casa e hizo lo posible por acabar la cita. La conversación no termina con una propuesta de seguir viéndose.","She says she wanted to go home and did what she could to end the date. She does not suggest continuing the relationship."]]],
+["adv15a","Mucho más que un partido","College Intermediate · Las diversiones","Carlos U. · Xalapa, México","Antes de escuchar, piensa en algo que hace agradable un deporte aparte de ganar. Busca una razón que mencione Carlos.","el ambiente|la atmósfera; el árbitro|quien aplica las reglas; la pasión|entusiasmo intenso; la camaradería|buena relación entre compañeros",[
+["¿Dónde vivió Carlos la experiencia que cuenta?","En un club de rugby de Austin","En un torneo de rugby en Irlanda","En un club de rugby de Xalapa","En un estadio que visitó como turista en Irlanda","Distinguir el lugar del acontecimiento de la influencia cultural|Distinguish where an event happened from its cultural influence","El partido fue en Austin. Irlanda aparece por su influencia y por la gente presente, no como el lugar del encuentro.","The match happened in Austin. Ireland comes up as an influence and through the people present, not as the location."],
+["¿Qué usa Carlos para explicar que el ambiente le pareciera irlandés?","La procedencia de personas con distintos papeles en el club.","Los nombres en inglés de todos los equipos.","La música que sonó antes del partido.","El hecho de que solo participara un equipo extranjero.","Relacionar una impresión con los detalles que la sustentan|Connect an impression with its supporting details","Carlos enumera jugadores, entrenadores, árbitros y público. No atribuye la impresión a nombres, música o a un solo equipo.","Carlos lists players, coaches, referees and spectators. He does not attribute that impression to names, music or one team."],
+["¿Qué le llamó la atención de los partidos?","Que jugaban varios equipos a la vez.","Que cada equipo tenía que esperar su turno todo el día.","Que todos los equipos jugaban contra el club local.","Que el segundo partido terminó antes de tiempo.","Identificar un detalle de la organización del encuentro|Identify an organizational feature of an event","Menciona que había muchos equipos jugando al mismo tiempo. No da resultados ni explica un calendario por turnos.","He mentions several teams playing at the same time. He gives no results or turn-by-turn schedule."],
+["¿Por qué le resulta agradable formar parte de ese deporte?","Por el entusiasmo y el buen trato entre quienes participan.","Porque el club local suele ganar sus partidos.","Porque casi todos los espectadores aprenden a arbitrar.","Por la tranquilidad de un deporte con poco público.","Sintetizar la valoración personal del hablante|Summarize the speaker’s personal assessment","Cierra destacando la pasión y la cordialidad. Su valoración se centra en la gente y sus relaciones, no en resultados ni en reglas.","He concludes by emphasizing passion and friendliness. That assessment centers on the people and their relationships, not scores or rules."]]],
+["int20a","Actores, cantantes y gustos","College Intermediate · Las diversiones","Leonardo G. · Ciudad de México, México","Escucha con dos categorías en mente: actuaciones y música. Intenta anotar una razón cuando la dé.","provenir de|venir de; desarrollar un trabajo|hacer cierto tipo de trabajo; principalmente|sobre todo; el género|tipo de música o cine",[
+["¿De dónde son principalmente los actores que le gustan?","De Estados Unidos","De México","De España","De Brasil","Identificar una preferencia general en una lista|Identify a general preference that introduces a list","Abre con actores norteamericanos y enumera ejemplos. México y España aparecen cuando pasa a la música.","He opens with American actors and lists examples. Mexico and Spain come up when he switches to music."],
+["¿En qué se fija al explicar el atractivo de algunos de esos actores?","En el tipo de trabajo interpretativo que hacen.","En que actúan juntos en la mayoría de sus películas.","En que también tienen carreras musicales.","En que siempre eligen películas del mismo género.","Diferenciar el motivo expresado de razones plausibles|Distinguish the stated reason from plausible alternatives","Relaciona su preferencia con cómo trabajan los actores y el Actor’s Studio. No habla de un género fijo ni de carreras musicales de esos actores.","He relates his preference to how the actors work and to the Actors Studio. He does not cite one genre or music careers for those actors."],
+["¿A quién identifica expresamente como cantante español?","Joaquín Sabina","Caetano Veloso","Dustin Hoffman","Robert De Niro","Asignar un dato biográfico a la persona correcta|Match an identifying detail to the correct person","Nombra a Caetano y luego presenta a Sabina como español. Hoffman y De Niro pertenecen a la lista de actores.","He names Caetano and then introduces Sabina as Spanish. Hoffman and De Niro are in the actors list."],
+["¿Qué otro gusto musical añade después de los cantantes?","Algo de rock mexicano","Música de bandas sonoras estadounidenses","Rock brasileño de una sola banda","Pop de varios cantantes españoles","Reconocer cómo se amplía una lista de preferencias|Recognize how a list of preferences is expanded","Cierra con algo de rock mexicano. No convierte lo de Sabina en una lista de pop ni menciona bandas sonoras.","He closes with some Mexican rock. He does not extend the reference to Sabina into a pop list or mention soundtracks."]]],
+["beg15a","Del jardín botánico al teatro","College Intermediate · Las diversiones · Aficiones y actividades diarias","Leonardo G. · Ciudad de México, México","Divide tus apuntes en mañana, tarde y noche. Marca aparte una actividad que haga solo a veces.","entrenar|prepararse físicamente; el ensayo|práctica para una función; la función|representación; platicar|conversar",[
+["¿Qué hace Leonardo antes de bañarse y salir a trabajar?","Sale a correr y vuelve a casa.","Da su clase y vuelve del teatro.","Se reúne con sus amigos para tomar café.","Se prepara para una función en el jardín.","Organizar acciones dentro de una rutina|Order actions in a routine","Primero entrena corriendo y vuelve a casa. Después se baña y sale al trabajo. El teatro y el café aparecen más tarde.","He first goes running and returns home. Then he showers and goes to work. Theater and coffee come up later."],
+["¿Cómo reparte sus dos trabajos durante el día?","Enseña portugués por la mañana y actúa por la tarde.","Actúa por la mañana y enseña portugués por la tarde.","Ensaya por la mañana y enseña teatro por la noche.","Enseña español por la mañana y portugués por la tarde.","Contrastar ocupaciones en dos franjas del día|Contrast duties at two times of day","Asocia la mañana con enseñar portugués y la tarde con actuar. Su formación teatral no es una segunda clase que dé.","He links mornings to teaching Portuguese and afternoons to acting. His theater training is not a second class he teaches."],
+["¿Cuándo suele comer con respecto a su clase?","Después de darla, hacia las dos o las tres.","Antes de darla, hacia las dos o las tres.","Durante una pausa de la clase, cerca del mediodía.","Antes de salir a correr, a primera hora.","Relacionar dos datos de tiempo|Connect two time cues","Da una hora aproximada y luego aclara que come después de dar la clase, no antes ni durante.","He gives an approximate time and then clarifies that he eats after teaching his class, not before or during it."],
+["¿Qué hace solo algunas veces con sus amigos?","Sale a conversar y tomar un café.","Coincide con ellos en los ensayos.","Pasa tiempo con ellos en la función.","Regresa con ellos a preparar la clase del día siguiente.","Distinguir una actividad ocasional de la convivencia habitual|Distinguish an occasional activity from a routine one","La expresión a veces acompaña la salida a tomar café. Los ensayos y la función son donde dice que suele convivir con sus amigos.","The phrase meaning sometimes goes with going out for coffee. Rehearsals and performances are where he regularly spends time with friends."]]],
+["adv01c","Una clase de muchas partes","College Intermediate · Las relaciones personales · Comunidad educativa","Clarena L. · Armenia, Colombia","Piensa qué diferencia hay entre la libertad para hacer un trabajo y la carga de ese trabajo. Escucha cómo aparecen ambas.","el currículo|programa de estudios; la facultad|el profesorado en este contexto; corregir|revisar y evaluar; las juntas|reuniones",[
+["¿Qué le daba independencia a Clarena en su trabajo?","Poder preparar su propio programa de estudios.","Poder elegir quién entraba al curso.","Poder escoger si asistir o no a las reuniones.","Poder limitar su trabajo a corregir exámenes.","Identificar la evidencia que explica una valoración|Identify the evidence that explains an evaluation","Relaciona su independencia con poder diseñar el currículo. Habla de entrevistas y reuniones, pero no las presenta como decisiones que pudiera evitar o controlar.","She links independence to designing the curriculum. She mentions interviews and meetings but does not present them as duties she could avoid or control."],
+["¿Cómo caracteriza al grupo de estudiantes?","Personas de orígenes diversos que querían aprender inglés.","Profesorado local que quería aprender a diseñar cursos.","Estudiantes de un solo lugar que ya dominaban el inglés.","Personas de distintos países que estudiaban español.","Combinar datos sobre el grupo y su finalidad|Combine details about the group and its purpose","Los alumnos venían de varios lugares y se interesaban por el inglés como segunda lengua. La universidad estaba en Puerto Rico, pero la clase no era solo de allí.","Students came from several places and were interested in English as a second language. The university was in Puerto Rico, but the class was not exclusively local."],
+["¿Qué función cumple la lista de corregir, preparar clases y hablar con alumnos?","Ilustra lo ocupada que puede ser la vida docente.","Enumera las condiciones que le permitían escoger alumnos.","Señala los cambios que introdujo en el currículo.","Explica por qué se celebraban las reuniones cada mes.","Interpretar cómo una enumeración apoya una idea|Interpret how a list supports an idea","La lista llega justo después de describir la vida docente como ocupada. Detalla la carga diaria, sin explicar la frecuencia de las juntas ni el contenido del currículo.","The list follows her description of university teaching as busy. It spells out her workload without explaining the meeting schedule or course content."],
+["¿Con qué matiza Clarena esa carga de trabajo?","Le divertía conocer a mucha gente.","Prefería no tratar con alumnos fuera de clase.","Solo tenía que preparar exámenes una vez al año.","Veía el trabajo como una forma de mudarse a otro país.","Reconocer el contraste entre dificultad y satisfacción|Recognize a contrast between demands and satisfaction","La última idea contrasta el ritmo de trabajo con lo entretenido que resulta conocer a muchas personas. No dice que el trabajo fuera fácil o aislado.","Her last point contrasts the pace of the job with the enjoyment of meeting many people. She does not describe the work as easy or solitary."],
+["¿Qué resumen recoge mejor su experiencia?","Un trabajo exigente que disfrutó por la autonomía y el contacto con la gente.","Un trabajo repetitivo que disfrutó porque el curso ya venía diseñado.","Un puesto tranquilo centrado en orientar a pocos alumnos locales.","Un puesto administrativo cuyo atractivo estaba en dirigir a otros maestros.","Sintetizar una experiencia con matices|Synthesize a nuanced account","Independencia, diversidad de personas y mucho trabajo aparecen juntas. No se describe como administradora ni presenta la clase como homogénea o preestablecida.","Independence, a variety of people and a heavy workload coexist. She does not describe an administrative role or a uniform or predetermined course."]]],
+["adv02a","En avioneta hacia Cozumel","College Intermediate · Viajes","Arturo A. · Ciudad de México, México","Antes de escuchar, separa en tus apuntes condiciones del viaje y reacción del viajero.","la avioneta|avión pequeño; cruzar|pasar de un lado a otro; las bolsas de aire|zonas que producen sacudidas; al final de cuentas|considerándolo todo",[
+["¿Para qué se subió a una avioneta?","Para trasladarse a Cozumel.","Para recorrer Cozumel desde el aire.","Para aprender a pilotar en Cozumel.","Para salir de Cozumel rumbo a otra isla.","Distinguir el propósito del viaje de actividades cercanas|Distinguish the purpose of a trip from related activities","Dice que tomó la avioneta para cruzar hacia la isla. No habla de sobrevolarla, de aprender a pilotar ni de salir de ella.","He says he took the small plane to cross to the island. He does not describe a sightseeing flight, a flying lesson or a departure from the island."],
+["¿Por qué recalca que era una avioneta?","El tamaño del aparato contribuyó a que sintiera más el movimiento.","El tamaño le permitió viajar con más pasajeros de lo esperado.","El aparato pequeño evitó que sintiera las sacudidas.","Necesitaba ese aparato para volar sin hacer escalas.","Vincular un detalle físico con la experiencia narrada|Link a physical detail to the experience described","Presenta el tamaño reducido como un factor adicional de incomodidad, junto al movimiento y a ser su primer vuelo.","He presents the small size as another factor in the discomfort, alongside the motion and its being his first flight."],
+["¿Qué efecto tuvieron las bolsas de aire en el relato?","Hicieron que el avión se moviera durante buena parte del vuelo.","Obligaron al piloto a regresar al aeropuerto.","Retrasaron el viaje antes del despegue.","Hicieron que cambiara de avioneta antes de cruzar.","Seguir una relación explícita de causa y efecto|Follow an explicit cause-and-effect connection","Relaciona las bolsas de aire con el movimiento continuo del aparato. No cuenta ningún desvío, retraso ni cambio de avión.","He links the air pockets to ongoing movement. He reports no diversion, delay or aircraft change."],
+["¿Qué dato ayuda a entender por qué le costaron las sacudidas?","No había volado antes.","Ya había pasado por una experiencia parecida.","Esperaba cruzar en barco.","Era la primera vez que viajaba acompañado.","Relacionar una reacción con la experiencia previa del hablante|Connect a reaction to the speaker’s prior experience","Arturo dice que era la primera vez que volaba y conecta ese hecho con su incomodidad. No dice que esperara un barco ni menciona acompañantes.","Arturo says it was his first time flying and connects that with his discomfort. He mentions neither expecting a boat nor traveling with company."],
+["¿Con qué impresión se queda al terminar el relato?","Acepta que fue incómodo, pero el viaje le pareció aceptable en conjunto.","Lo recuerda como una experiencia tan mala que decidió no volver a volar.","Lo describe como un vuelo tranquilo pese a un breve susto al aterrizar.","Cree que el viaje solo valió la pena porque no era su primera vez.","Interpretar una evaluación retrospectiva|Interpret a retrospective assessment","Después de describir la incomodidad, termina diciendo que en conjunto estuvo bien. No menciona un susto al aterrizar ni que evitara volar después.","After describing the discomfort, he concludes that it was all right overall. He reports no landing scare or decision to stop flying."]]],
+["adv05a","Navidad de verano","College Intermediate · Las diversiones y las relaciones personales","Álvaro S. · Santiago, Chile","Piensa en una costumbre, una condición del lugar y un valor. Procura distinguir los tres en tus apuntes.","reunirse|juntarse; compartir|pasar tiempo juntos; en esa época|en ese período; andar corriendo|estar muy atareado",[
+["¿En qué diferencia se fija al comparar Chile con Estados Unidos?","En cómo la estación del año cambia el ambiente de Navidad.","En la fecha en que se celebra la Navidad.","En el tipo de regalo que prefiere cada familia.","En que en Chile no se hagan reuniones familiares.","Localizar el eje de una comparación cultural|Identify the focus of a cultural comparison","El contraste se centra en el verano chileno y la ausencia de nieve. La fecha, los tipos de regalo y la frecuencia de reuniones en Estados Unidos no son el eje.","The contrast centers on Chilean summer and the lack of snow. The date, kinds of gifts and U.S. family gatherings are not the focus."],
+["¿Qué imagen usa para describir los preparativos?","Gente que va con prisa comprando regalos.","Gente que vuelve al trabajo antes de tiempo.","Familias que preparan juntas la cena al aire libre.","Vecinos que se ponen de acuerdo para viajar.","Identificar un detalle que da ambiente al relato|Identify a detail that sets the scene","La imagen de la prisa aparece unida a la compra de regalos. No describe una cena al aire libre ni planes de viaje.","The image of people rushing is tied to buying presents. He describes neither an outdoor dinner nor travel plans."],
+["¿Qué considera lo más valioso de la fiesta?","La oportunidad de juntarse y compartir en familia.","La posibilidad de celebrar sin gastar en regalos.","El tiempo libre para salir de Santiago.","La oportunidad de comparar tradiciones extranjeras.","Distinguir la valoración personal de otros detalles|Distinguish a personal value from surrounding details","Lo que llama más bonito es poder reunirse con la familia. Los regalos y el clima describen el contexto, pero no son el motivo que destaca.","What he calls best is getting together with family. Gifts and weather are context rather than the reason he emphasizes."],
+["¿A qué grupo se refiere especialmente cuando habla de esas pocas oportunidades de reunirse?","A la gente de Santiago.","A las familias estadounidenses.","A los comerciantes chilenos.","A las personas que viven fuera de las ciudades.","Reconocer cómo se acota una generalización|Recognize how a generalization is narrowed","Al final menciona especialmente a la gente de Santiago. La comparación con Estados Unidos aparece antes y tiene otro propósito.","At the end he singles out people in Santiago. The earlier U.S. comparison serves a different purpose."],
+["¿Cómo cambia el enfoque al final?","Pasa del clima y las compras al valor de estar juntos.","Pasa de la familia a explicar cómo comprar mejores regalos.","Pasa del calor en Chile a recomendar visitar Estados Unidos.","Pasa de describir Santiago a explicar una tradición religiosa.","Interpretar un cambio de enfoque dentro de un comentario|Interpret a shift in focus within a commentary","La primera parte presenta ambiente y preparativos. El cierre explica por qué el reencuentro familiar le importa.","The first part describes the setting and preparations. The ending explains why the family gathering matters to him."]]],
+["adv16a","Conocer a alguien por primera vez","College Intermediate · Las relaciones personales","Alberto R. · Pamplona, España","Antes de escuchar, piensa cómo cambia un saludo cuando le hablas por primera vez a un adulto en una situación formal o a alguien de tu edad.","dedicarse a|tener una ocupación; la carrera|estudios universitarios o trayectoria; de dignidad de oficio|con un cargo que inspira trato formal; el trato|la manera de dirigirse a alguien",[
+["¿Qué determina para Alberto la manera de iniciar la conversación?","La edad o el cargo de la otra persona.","El tiempo que lleva viviendo en la ciudad.","La duración prevista del encuentro.","La decisión de hablar primero de estudios o de familia.","Identificar el criterio que organiza dos ejemplos|Identify the criterion organizing two examples","Abre pensando en la edad y el cargo. Los temas de ciudad, estudios y familia aparecen después como preguntas posibles.","He starts from age and position. City, studies and family come afterward as possible conversation topics."],
+["¿Con qué cambio de expresión ilustra la diferencia de trato?","Con el paso de «¿Cómo está usted?» a «¿Cómo estás?».","Con el paso de preguntar el nombre a evitar preguntarlo.","Con el paso de hablar de estudios a evitar hablar de trabajo.","Con el paso de una despedida formal a una presentación formal.","Detectar un contraste de registro en el habla|Detect a contrast in spoken register","Usa usted en el caso formal y luego usa estás con alguien joven. Pregunta por el nombre en ambos casos.","He uses usted in the formal scenario and then uses estás with a younger person. He asks for a name in both situations."],
+["¿Sobre qué pregunta más en detalle cuando imagina un encuentro formal?","Sobre los estudios y el recorrido laboral de la persona.","Sobre el lugar donde pasa sus vacaciones.","Sobre qué deportes hace con sus amigos.","Sobre qué hace los fines de semana con los hijos.","Identificar cómo se desarrolla un tema dentro de un ejemplo|Identify how a topic is developed within an example","En el caso formal pregunta dónde estudió, dónde empezó a trabajar y dónde trabaja ahora. No desarrolla temas de vacaciones o deportes.","In the formal case he asks where the person studied, began working and works now. He does not develop vacation or sports topics."],
+["¿Qué hace cuando se detiene en la pregunta por el nombre?","Reconsidera en qué momento la haría y la coloca al principio.","La descarta porque solo se usa entre amigos.","Aclara que la haría únicamente después de hablar de la familia.","La cambia por una pregunta sobre dónde vive la persona.","Seguir una reformulación espontánea|Follow a spontaneous revision","Tras proponer varias preguntas, señala que la del nombre sería la primera. Corrige el orden que venía dando, no el tema.","After suggesting several questions, he says the name would be his first question. He revises the order, not the topic."],
+["¿Qué presenta como típico en España, al menos según su experiencia?","Preguntar si la otra persona estudia o trabaja.","Preguntar primero si está casada.","Empezar siempre con usted, incluso entre jóvenes.","Preguntar dónde empezó su carrera antes de saludar.","Identificar la práctica que el hablante señala como habitual|Identify the practice marked as customary","Al final llama típica a la pregunta sobre estudios o trabajo. Las otras posibilidades aparecen en contextos específicos o no las propone.","At the end he calls the study-or-work question typical. The other possibilities occur in specific contexts or are not proposed."]]],
+["adv01d","Una noticia que cruza fronteras","AP · La lengua y la cultura","Medardo C. · Santo Domingo, República Dominicana","Piensa qué puede dificultar que un lector de otro país entienda una noticia escrita en español. Escucha lo que el editor hace para resolverlo.","la agencia de prensa|organización que distribuye noticias; originarse|tener su comienzo; valer la pena|merecer la atención; sugerir cambios|proponer revisiones",[
+["¿Qué distinción organiza la explicación del trabajo editorial?","La que hay entre adaptar material traducido y revisar noticias escritas ya en español.","La que hay entre publicar para periodistas y publicar para traductores.","La que hay entre buscar noticias locales y excluir las que vienen de otros países.","La que hay entre traducir una noticia y publicarla sin revisar su contenido.","Explicar cómo se organiza la descripción de un proceso|Explain how a process description is organized","En un flujo se selecciona y traduce material internacional. En el otro se revisa texto originalmente en español. El origen lingüístico determina qué intervención se describe.","In one stream the editor selects and translates international material. In the other, the editor revises reporting already in Spanish. The source language determines the step he describes.","1.B.4"],
+["¿Qué pregunta se hace el editor antes de difundir una noticia de otro país?","Si puede interesarle a alguien que no vive donde ocurrió.","Si puede traducirse sin consultar a ninguna otra persona.","Si debería publicarse solo en el país donde ocurrió.","Si el periodista de origen trabaja también como traductor.","Reconocer un criterio explícito de selección editorial|Identify an explicit editorial selection criterion","Medardo pide considerar a lectores o clientes de un país distinto al de la noticia. Que pueda haber traductores o consultas no es el criterio de interés.","Medardo considers readers or clients in a country other than the one where the story originated. The involvement of translators or consultations is not the test for relevance.","1.A.1"],
+["¿Por qué el idioma en común no resuelve por sí solo el problema editorial?","Porque una noticia escrita en español puede requerir cambios para que se entienda en otro país.","Porque la agencia tiene que traducir todas las noticias al inglés antes de corregirlas.","Porque los clientes prefieren leer la versión extranjera aunque tengan una versión local.","Porque el autor pierde toda responsabilidad sobre lo que escribió al cruzar una frontera.","Inferir qué implica compartir idioma sin compartir contexto|Infer the limits of a common language across contexts","Aclara que aun las noticias originalmente en español se corrigen para lectores de otros lugares. De ahí se infiere que compartir idioma no garantiza compartir referencias o contexto.","He says that even stories originally written in Spanish are revised for readers elsewhere. This implies that readers can share a language without sharing references or context.","1.C.3"],
+["¿Qué ilustra el ejemplo de llamar al periodista?","Que algunas revisiones se resuelven hablando con quien escribió la noticia.","Que el periodista es quien decide qué noticias internacionales se traducen.","Que consultar al autor reemplaza los criterios de selección de la agencia.","Que el texto se revisa solo si el periodista pide ayuda.","Interpretar la función de un ejemplo en una explicación|Interpret the function of an example in an explanation","Cuando surge una duda, el editor conversa con el periodista y puede sugerir cambios. La llamada ilustra colaboración dentro del proceso editorial.","When a question arises, the editor speaks with the reporter and may suggest changes. The call illustrates collaboration within editing.","1.B.4"],
+["¿Cuál describe mejor la responsabilidad que destaca Medardo?","Seleccionar y adaptar información para que tenga sentido y relevancia en otros lugares.","Asegurar que cada noticia conserve íntegro el texto que llegó a la agencia.","Traducir en persona todo lo que reciba el servicio latinoamericano.","Mantener separadas las noticias nacionales y las internacionales en la edición final.","Sintetizar la idea central de una explicación profesional|Synthesize the central idea of a professional account","Vuelve a la comprensión y al interés del lector de otro lugar. El editor también puede delegar traducciones o proponer cambios, así que traducir todo él mismo o preservar cada texto intacto no resume su labor.","He returns to comprehension and interest for readers elsewhere. Since he can delegate translations and suggest revisions, translating everything himself or retaining every text intact does not capture his role.","1.B.1"]]],
+["adv18a","Una respuesta comunitaria al VIH","AP · Los contextos globales","Leonardo G. · Ciudad de México, México","Distingue apoyo directo, recursos y barreras. Mientras escuchas, identifica qué distingue a la organización para Leonardo.","recabar|reunir apoyo o recursos; sin fines de lucro|que no busca ganancias; el tabú|asunto que se evita por presión social; la traba|obstáculo",[
+["¿A qué dedica la mayor parte de su explicación?","A cómo una red comunitaria reúne ayuda para acompañar a personas que viven con VIH.","A las medidas oficiales adoptadas para sustituir el trabajo voluntario.","A las diferencias médicas entre los distintos casos que atiende el grupo.","A cómo las familias pueden actuar sin recurrir a una organización.","Determinar el propósito central de una explicación|Determine the central purpose of an explanation","Presenta a familiares, amistades y voluntarios como red de apoyo, y explica a quiénes se dirige su trabajo. El gobierno aparece al final como obstáculo.","He introduces relatives, friends and volunteers as a support network and describes whom they serve. The government appears toward the end as a source of obstacles.","1.B.1"],
+["¿Qué le permite destacar la enumeración de distintas edades?","El alcance del grupo entre personas con situaciones y edades diversas.","La prioridad que asigna el grupo a una sola generación.","La composición de las familias que hacen donaciones.","El orden en que el gobierno asigna recursos.","Interpretar qué demuestra una enumeración|Interpret what a list demonstrates","Menciona a niños, mujeres, jóvenes y personas mayores para ampliar el retrato de a quiénes atiende el grupo. No establece prioridades ni criterios oficiales.","He mentions children, women, young people and older people to broaden the picture of whom the group serves. He sets out no priorities or official criteria.","1.B.4"],
+["¿Qué sugiere sobre ciertas barreras para el apoyo directo?","Además de reunir recursos, hay que vencer miedos o prejuicios.","El obstáculo principal es que las familias no conocen el nombre del grupo.","El grupo evita el contacto directo para poder reunir recursos.","La ayuda solo es útil si la presta la administración pública.","Inferir una barrera social a partir del lenguaje usado|Infer a social barrier from the speaker’s language","Quiere un trato directo y humano libre de miedo y de tabúes. Eso apunta a barreras sociales aparte del dinero o la disponibilidad de voluntarios.","He wants direct, humane contact free of fear and taboos. That implies social barriers beyond money or volunteer availability.","1.C.3"],
+["¿Qué tensión introduce en el cierre?","Valora la labor de la ONG y critica ciertas trabas del gobierno.","Considera valioso el apoyo oficial, pero desconfía de los voluntarios.","Cree que el grupo debe dejar de colaborar con algunas familias.","Admira la labor médica del gobierno y ve a la ONG como un obstáculo.","Analizar dos valoraciones en el mismo comentario|Analyze two evaluations within one commentary","Califica muy positivamente la labor de la ONG y contrasta ese reconocimiento con las trabas administrativas que señala.","He speaks very positively about the NGO’s work and contrasts that assessment with the obstacles he attributes to the administration.","1.B.3"],
+["¿Qué relación establece entre recabar ayuda y tratar directamente con las personas?","Reunir distintos apoyos facilita un trato cercano y humano.","El contacto directo tiene que esperar a que haya una subvención oficial.","La ayuda económica elimina la necesidad de acompañamiento.","Las dos tareas pertenecen a organizaciones distintas.","Conectar el objetivo práctico con el valor que lo orienta|Connect a practical goal to the value behind it","Presenta la colaboración familiar, voluntaria o económica como medios para lograr un trato humano y directo. No los plantea como labores incompatibles.","He presents family, volunteer or financial support as ways to make humane direct contact possible. He does not frame those activities as separate or incompatible.","1.C.1"]]],
+["sup08a","Un sueldo distinto por el mismo trabajo","AP · La vida contemporánea","Paula O. · Santiago, Chile","Piensa qué datos harían válida una comparación salarial. Escucha qué condiciones mantiene iguales la hablante en su ejemplo.","las capacidades|habilidades; corresponder|ser justo o apropiado; por igual|en la misma medida; de repente|a veces, en este uso",[
+["¿Cuál es la base de la comparación salarial de Paula?","Personas con formación y capacidades equiparables que hacen un trabajo equivalente.","Personas que ejercen profesiones diferentes y estudiaron en los mismos centros.","Dos países con escalas salariales que ella conoce de primera mano.","Personas con formación distinta que cobran lo mismo por un trabajo parecido.","Determinar el argumento central en lugar de un detalle aislado|Determine the central argument rather than an isolated detail","Mantiene iguales la preparación y la capacidad para cuestionar que la mujer cobre menos. No ofrece una comparación salarial entre dos países.","She holds preparation and ability constant to challenge a woman’s being paid less. She does not provide a comparison between two countries.","1.B.1"],
+["¿Por qué menciona Estados Unidos al principio?","Para delimitar el alcance de lo que sabe y situar su comentario en Chile.","Para afirmar que el problema es menos grave en Estados Unidos.","Para usar el sistema estadounidense como modelo para Chile.","Para decir que comprobó el mismo resultado en ambos países.","Interpretar cómo una reserva delimita una afirmación|Interpret how a qualification limits a claim","Dice que no sabe si pasa lo mismo en Estados Unidos y enseguida especifica el caso chileno. No aporta una comparación con datos de los dos lugares.","She says she does not know whether the same thing happens in the United States and then specifies Chile. She provides no data comparing the two places.","1.B.4"],
+["¿Qué efecto tiene que añada que la mujer podría incluso saber más?","Refuerza la objeción al poner en duda una justificación basada en mérito.","Limita su propuesta a mujeres que hayan estudiado más.","Presenta una razón para pagar menos en algunos casos.","Sustituye la comparación de capacidades por una comparación entre profesiones.","Interpretar la función persuasiva de un caso más extremo|Interpret the persuasive purpose of a stronger example","Primero iguala capacidades y después plantea que la mujer podría saber más. Eleva la fuerza del contraejemplo sin convertirlo en condición para recibir un sueldo justo.","She first describes comparable ability and then raises the possibility that the woman knows more. This strengthens the example without making superior knowledge a condition of fair pay.","1.B.4"],
+["¿Qué respuesta espera implícitamente a su pregunta final?","Que el género no justifica una diferencia de sueldo por el mismo trabajo.","Que la diferencia se mantiene porque el trabajo siempre es distinto.","Que se necesitan escalas salariales iguales en todas las profesiones.","Que la comparación es imposible sin conocer el caso de Estados Unidos.","Inferir la respuesta prevista por una pregunta retórica|Infer the intended response to a rhetorical question","La pregunta reclama pagar por igual un trabajo equivalente. No propone un sueldo único para todas las profesiones ni condiciona el argumento a otro país.","Her question calls for equal pay for equivalent work. It neither proposes one wage for every profession nor makes the case depend on another country.","1.C.3"],
+["¿Cómo evoluciona el tono del comentario?","De una observación con cautela a un rechazo explícito de la diferencia.","De una acusación categórica a una aceptación resignada.","De un relato personal a una explicación técnica de las leyes.","De una crítica a los salarios a una defensa de las diferencias.","Interpretar un cambio de tono mediante señales del discurso|Interpret a shift in tone using discourse cues","Empieza marcando lo que desconoce y después califica la desigualdad de injusta. El cierre en forma de pregunta insiste en el rechazo.","She begins by marking what she does not know and goes on to call the disparity unfair. The closing question underscores her objection.","1.B.3"]]],
+["adv26d","El cine ante un país que cambia","AP · El arte y la creatividad","Antonio F. · La Habana, Cuba","Antes de escuchar, piensa qué puede mostrar una película sobre un cambio histórico a través de un solo personaje.","el subdesarrollo|desarrollo insuficiente; basarse en|tomar una obra como punto de partida; la distancia|separación, aquí actitud de reserva; adaptarse|ajustarse a una situación nueva",[
+["¿Qué expresa Antonio al decir que vuelve a ver la película y siempre le encuentra algo?","Que cada vez descubre algo nuevo en una obra que conoce.","Que sigue viéndola porque no recuerda la secuencia de hechos.","Que todavía no ha logrado entender la película en su conjunto.","Que cada versión de la película muestra una historia diferente.","Inferir qué revela un hábito sobre la relación con una obra|Infer what a viewing habit reveals about a relationship to art","Volver a verla y encontrarle algo sugiere nuevas lecturas de la misma obra. No indica problemas de memoria ni versiones distintas.","His repeated viewing and discovery suggest new readings of a familiar film. He mentions neither problems remembering the plot nor different versions.","1.C.3"],
+["¿Qué relación establece entre el título de la película y el de la novela?","La película adapta una novela que lleva el mismo título.","La novela se publicó como continuación de la película.","La película toma solo el título y cuenta una historia distinta.","El mismo autor escribió y dirigió las dos obras.","Reconocer la relación explícita entre dos obras|Recognize the stated relationship between two works","Dice que la película está basada en la novela homónima y atribuye cada obra a un creador distinto. No describe una continuación.","He says the film is based on the novel of the same name and credits different creators. He does not describe a sequel.","1.A.1"],
+["¿Para qué menciona el cambio de los años cincuenta a los sesenta?","Para situar el dilema del protagonista en un período de transformación.","Para explicar por qué se publicó primero la novela.","Para fechar el momento en que Antonio vio la película.","Para contrastar dos períodos de producción cinematográfica.","Interpretar el papel del contexto histórico dentro de una descripción|Interpret the role of historical context in a description","El cambio de década introduce los primeros años de la Revolución y prepara la explicación del personaje que intenta adaptarse.","The change of decade introduces the early years of the Revolution and sets up the description of a character trying to adapt.","1.B.4"],
+["¿Qué tensión define al personaje central según Antonio?","Mantiene cierta distancia mientras intenta entender el cambio y participar en él.","Participa activamente hasta que logra comprender el cambio y se aparta.","Quiere intervenir, pero evita informarse sobre lo que ocurre.","Se adapta con facilidad y pasa a explicar el cambio a otros.","Interpretar la perspectiva de un personaje descrito por otra persona|Interpret the perspective of a character described by another speaker","La distancia y el intento de comprender y participar se presentan al mismo tiempo. Antonio no cuenta que una actitud desaparezca para dar paso a la otra.","Distance and the effort to understand and participate are simultaneous. Antonio does not say that one stance ends when the other begins.","1.B.3"],
+["¿Qué explica el comentario sobre cómo la película aborda la historia?","La transformación del país se ve desde la relación ambivalente de un personaje con ella.","El cambio histórico queda reducido a un dato de fondo sin influencia en el protagonista.","La historia del país se narra desde la perspectiva de varios dirigentes.","La película sustituye el contexto político de la novela por una historia individual sin ese contexto.","Conectar el marco histórico y el punto de vista narrativo|Connect historical setting and narrative perspective","Antonio dedica el cierre a relacionar la nueva situación cubana con el esfuerzo y la distancia del protagonista. El cambio político y la experiencia individual se iluminan mutuamente.","Antonio closes by relating Cuba’s new situation to the protagonist’s efforts and distance. Political change and the individual experience illuminate one another.","1.C.1"]]]
+];
+  </script>
+  <script>
+(() => {
+  "use strict";
+
+  const app = document.getElementById("app");
+  const levels = ["Novato alto", "Intermedio bajo", "Intermedio medio", "Intermedio alto", "Avanzado bajo · AP"];
+  const lessons = window.practicas.map(([id, title, unit, speaker, warmup, vocab, questions], index) => ({
+    id, title, unit, speaker, warmup, vocab, questions, level: Math.floor(index / 4)
+  }));
+  const actfl = "https://www.actfl.org/educator-resources/world-readiness-standards-for-learning-languages/standards-summary";
+  const apFramework = "https://apcentral.collegeboard.org/media/pdf/ap-spanish-language-and-culture-course-and-exam-description.pdf#page=24";
+  const oer = "https://coerll.utexas.edu/coerll/oer/spanish-proficiency-exercises/";
+  const storageKey = "sintonia-saved-scores-v1";
+  let savedScores = {};
+  let selectedLevel = 0;
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    if (stored && typeof stored === "object" && !Array.isArray(stored)) savedScores = stored;
+  } catch {
+    // A blocked or cleared browser store still allows all lesson activities.
+  }
+
+  function node(tag, label, properties = {}) {
+    const element = document.createElement(tag);
+    if (label !== undefined) element.textContent = label;
+    return Object.assign(element, properties);
+  }
+
+  function link(label, href, className) {
+    return node("a", label, { href, className: className || "" });
+  }
+
+  function shuffle(items) {
+    const result = [...items];
+    for (let index = result.length - 1; index > 0; index--) {
+      const choice = Math.floor(Math.random() * (index + 1));
+      [result[index], result[choice]] = [result[choice], result[index]];
+    }
+    return result;
+  }
+
+  function showHome() {
+    document.title = "Sintonía | Laboratorio de escucha";
+    const hero = node("section", undefined, { className: "hero" });
+    hero.append(
+      node("h1", "Laboratorio de escucha"),
+      node("p", "Escucha voces de distintas comunidades. Toma apuntes en la primera escucha y úsalos para resolver las preguntas.")
+    );
+    const filters = node("div", undefined, { className: "levels" });
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Nivel de práctica");
+    const cards = node("div", undefined, { className: "cards" });
+
+    function showCards() {
+      [...filters.children].forEach((button, index) => button.setAttribute("aria-pressed", String(index === selectedLevel)));
+      cards.replaceChildren(...lessons.filter(lesson => lesson.level === selectedLevel).map(lesson => {
+        const card = node("article", undefined, { className: "card" });
+        const title = node("h3");
+        title.append(link(lesson.title, "#" + lesson.id));
+        const score = savedScores[lesson.id];
+        card.append(title, node("p", lesson.unit), node("p",
+          Number.isInteger(score) ? `Mejor resultado en este navegador: ${score}/${lesson.questions.length}` : `${lesson.questions.length} preguntas`,
+          { className: "subtle" }
+        ));
+        return card;
+      }));
+    }
+
+    levels.forEach((level, index) => {
+      const button = node("button", level, { type: "button" });
+      button.addEventListener("click", () => {
+        selectedLevel = index;
+        showCards();
+      });
+      filters.append(button);
+    });
+    const heading = node("h2", "Elige tu nivel");
+    app.replaceChildren(hero, heading, filters, cards);
+    showCards();
+  }
+
+  function showLesson(lesson) {
+    const english = lesson.level === 0;
+    const bilingual = (spanish, translation) => english ? translation : spanish;
+    const lang = english ? "en" : "es";
+    selectedLevel = lesson.level;
+    document.title = lesson.title + " | Sintonía";
+    const intro = node("header", undefined, { className: "intro" });
+    intro.append(
+      link("← Prácticas", "#inicio", "back"),
+      node("h1", lesson.title),
+      node("p", levels[lesson.level] + " · " + lesson.unit, { className: "subtle" })
+    );
+
+    const steps = node("div", undefined, { className: "stack" });
+    const prep = node("section", undefined, { className: "panel", lang });
+    const vocab = node("details");
+    const glossary = node("dl", undefined, { className: "vocab" });
+    for (const entry of lesson.vocab.split("; ")) {
+      const [term, meaning] = entry.split("|");
+      glossary.append(node("dt", term, { lang: "es" }), node("dd", meaning));
+    }
+    vocab.append(node("summary", bilingual("Vocabulario útil", "Useful vocabulary")), glossary);
+    prep.append(node("h2", bilingual("Antes de escuchar", "Before you listen")), node("p", lesson.warmup), vocab);
+
+    const player = node("section", undefined, { className: "panel player", lang });
+    const listenTitle = node("h2", bilingual("Primera escucha", "First listen"));
+    const recording = node("audio", undefined, { controls: true, preload: "metadata", src: "./audio/" + lesson.id + ".mp3" });
+    recording.setAttribute("aria-label", lesson.title);
+    const playbackProgress = node("progress", undefined, { max: 100, value: 0 });
+    playbackProgress.setAttribute("aria-label", bilingual("Audio escuchado", "Audio listened to"));
+    const listenMessage = node("p", bilingual("Escucha la grabación completa y escribe tus apuntes.", "Listen to the entire recording and write your notes."), { className: "subtle" });
+    listenMessage.setAttribute("role", "status");
+    const source = node("p", undefined, { className: "source", hidden: true });
+    const original = link(bilingual("Grabación original", "Original recording"), "https://www.laits.utexas.edu/spe/vid/" + lesson.id + ".html");
+    original.target = "_blank";
+    original.rel = "noopener";
+    source.append(original, " · ", link("COERLL / UT Austin", oer), " · ", link("CC BY", "https://coerll.utexas.edu/coerll/materials/license/cc-by/"));
+    player.append(listenTitle, node("p", lesson.speaker), recording, playbackProgress, listenMessage, source);
+
+    const notebook = node("section", undefined, { className: "panel", lang });
+    const noteLabels = [
+      ["One thing you heard", "Another detail you heard"],
+      ["Una indicación, acción o idea", "Otro detalle que escuchaste"],
+      ["Una idea que escuchaste", "Un detalle que la apoya"],
+      ["Una idea que escuchaste", "Un detalle que la apoya"],
+      ["La postura o el propósito que percibes", "Una pista que apoya tu interpretación"]
+    ][lesson.level];
+    const notes = noteLabels.map(text => {
+      const field = node("textarea", undefined, { rows: 2 });
+      const label = node("label", text, { className: "note" });
+      label.append(field);
+      return { field, label };
+    });
+    const unlock = node("button", bilingual("Ver preguntas", "Show questions"), { type: "button", disabled: true, className: "button" });
+    const notesHint = node("p", bilingual("Completa la primera escucha y escribe en los dos espacios.", "Finish the first listen and fill in both spaces."), { className: "subtle" });
+    notesHint.setAttribute("role", "status");
+    const notebookTitle = node("h2", bilingual("Tus apuntes", "Your notes"));
+    notebook.append(notebookTitle, ...notes.map(note => note.label), notesHint, unlock);
+    steps.append(notebook);
+
+    const workspace = node("div", undefined, { className: "workspace" });
+    workspace.append(player, steps);
+    app.replaceChildren(intro, prep, workspace);
+
+    let heard = false;
+    function updateGate() {
+      if (heard) return;
+      const duration = recording.duration;
+      if (!Number.isFinite(duration) || duration <= 0) return;
+
+      // TimeRanges counts media actually played, including disjoint passages replayed later.
+      let listened = 0;
+      let ending = 0;
+      for (let index = 0; index < recording.played.length; index++) {
+        const start = recording.played.start(index);
+        const end = recording.played.end(index);
+        listened += Math.max(0, Math.min(end, duration) - start);
+        ending = Math.max(ending, end);
+      }
+
+      // A small tolerance accounts for decoded MP3 padding and the final sampled frame.
+      const tolerance = Math.min(0.24, duration * 0.008);
+      heard = ending >= duration - tolerance && listened >= duration - tolerance;
+      playbackProgress.value = heard ? 100 : Math.min(99, (listened / duration) * 100);
+      if (heard) {
+        listenMessage.textContent = bilingual("Primera escucha completa.", "First listen complete.");
+      } else if (recording.ended) {
+        listenMessage.textContent = bilingual(
+          "Quedan fragmentos sin escuchar. Retrocede o reproduce el audio desde el inicio.",
+          "There are sections you skipped. Go back or replay the recording from the start."
+        );
+      }
+      updateNotes();
+    }
+
+    function updateNotes() {
+      const written = notes.every(({ field }) => /[\p{L}\p{N}]/u.test(field.value));
+      unlock.disabled = !(heard && written);
+      notesHint.textContent = heard
+        ? (written ? bilingual("Ya puedes abrir las preguntas.", "You can now open the questions.") : bilingual("Faltan apuntes en uno o ambos espacios.", "Write a note in each space."))
+        : bilingual("Completa la primera escucha y escribe en los dos espacios.", "Finish the first listen and fill in both spaces.");
+    }
+
+    for (const event of ["timeupdate", "pause", "seeked", "ended", "loadedmetadata"]) recording.addEventListener(event, updateGate);
+    recording.addEventListener("error", () => {
+      listenMessage.textContent = bilingual(
+        "El audio no se cargó. Abre la práctica de nuevo. Si continúa el problema, revisa que la carpeta audio esté publicada.",
+        "The audio could not load. Reopen the activity. If it still fails, check that the audio folder was published."
+      );
+    });
+    notes.forEach(({ field }) => field.addEventListener("input", updateNotes));
+
+    unlock.addEventListener("click", () => {
+      if (unlock.disabled) return;
+      unlock.hidden = true;
+      notesHint.hidden = true;
+      playbackProgress.hidden = true;
+      listenTitle.textContent = bilingual("Segunda escucha", "Second listen");
+      listenMessage.textContent = bilingual(
+        "Puedes volver a escuchar mientras respondes.",
+        "You can listen again while answering."
+      );
+      const form = buildQuiz(lesson, lang, bilingual, source);
+      steps.append(form);
+      form.querySelector("h2").focus({ preventScroll: true });
+      if (window.innerWidth > 670) form.scrollIntoView({ block: "nearest" });
+    });
+  }
+
+  function buildQuiz(lesson, lang, bilingual, source) {
+    const form = node("form", undefined, { className: "quiz", lang });
+    const heading = node("h2", bilingual("Preguntas", "Questions"), { tabIndex: -1 });
+    const score = node("p", undefined, { className: "panel", hidden: true, tabIndex: -1 });
+    score.setAttribute("role", "status");
+    form.append(heading, score);
+
+    const rows = lesson.questions.map(([prompt, answer, first, second, third, purpose, whyEs, whyEn, ap], index) => {
+      const item = node("fieldset", undefined, { className: "panel question" });
+      item.append(node("legend", (index + 1) + ". " + prompt));
+      const radios = shuffle([answer, first, second, third]).map(choice => {
+        const input = node("input", undefined, { type: "radio", name: "question-" + index, value: choice, required: true });
+        const label = node("label", undefined, { className: "choice" });
+        label.append(input, node("span", choice));
+        item.append(label);
+        return input;
+      });
+      form.append(item);
+      return { item, radios, answer, purpose, whyEs, whyEn, ap };
+    });
+
+    const actions = node("div", undefined, { className: "actions" });
+    const submit = node("button", bilingual("Entregar respuestas", "Submit answers"), { type: "submit", className: "button" });
+    const retry = node("button", bilingual("Volver a practicar", "Try again"), { type: "button", className: "button secondary", hidden: true });
+    retry.addEventListener("click", () => {
+      showLesson(lesson);
+      document.getElementById("principal").focus();
+      window.scrollTo(0, 0);
+    });
+    actions.append(submit, retry);
+    form.append(actions);
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (submit.hidden) return;
+      let correct = 0;
+      for (const { item, radios, answer, purpose, whyEs, whyEn, ap } of rows) {
+        const selected = radios.find(input => input.checked);
+        const right = selected?.value === answer;
+        if (right) correct++;
+        const [goalEs, goalEn] = purpose.split("|");
+        const feedback = node("div", undefined, { className: "feedback", lang: "es" });
+        feedback.append(node("h3", right ? bilingual("Correcta", "Correct") : bilingual("Revisa tu respuesta", "Review your answer"), { lang }));
+        const key = node("p", undefined, { lang });
+        key.append(node("strong", bilingual("Respuesta correcta", "Correct answer") + " · "), answer);
+        const alignment = node("p");
+        alignment.append(link("ACTFL · Comunicación interpretativa", actfl));
+        if (ap) alignment.append(" · ", link("AP · " + ap, apFramework));
+        feedback.append(
+          key, alignment,
+          node("p", "Propósito · " + goalEs),
+          node("p", whyEs),
+          node("p", "Purpose · " + goalEn, { lang: "en" }),
+          node("p", whyEn, { lang: "en" })
+        );
+        radios.forEach(input => { input.disabled = true; });
+        item.append(feedback);
+      }
+
+      savedScores[lesson.id] = Math.max(savedScores[lesson.id] || 0, correct);
+      try { localStorage.setItem(storageKey, JSON.stringify(savedScores)); } catch {
+        // Scores are still visible for this attempt when browser storage is unavailable.
+      }
+
+      score.textContent = bilingual(`Resultado: ${correct} de ${rows.length}`, `Score: ${correct} out of ${rows.length}`);
+      score.hidden = false;
+      source.hidden = false;
+      submit.hidden = true;
+      retry.hidden = false;
+      score.focus();
+    });
+    return form;
+  }
+
+  function route() {
+    const lesson = lessons.find(item => item.id === location.hash.slice(1));
+    if (lesson) showLesson(lesson);
+    else showHome();
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", () => {
+    route();
+    document.getElementById("principal").focus({ preventScroll: true });
+  });
+  route();
+})();
+  </script>
 </body>
 </html>
